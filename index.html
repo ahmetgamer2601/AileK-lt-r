@@ -2,12 +2,12 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Aile ve Kültür Atölyesi — Etkileşimli Bulmaca & Sınıf Blogu</title>
   <style>
     :root {
       --bg-base: #f5f5f7;
-      --bg-elevated: rgba(255, 255, 255, 0.82);
+      --bg-elevated: rgba(255, 255, 255, 0.86);
       --bg-card: #ffffff;
       --text-primary: #1d1d1f;
       --text-secondary: #6e6e73;
@@ -16,34 +16,35 @@
       --accent-blue-hover: #0077ed;
       --accent-green: #34c759;
       --accent-orange: #ff9500;
-      --accent-purple: #af52de;
-      --accent-pink: #ff2d55;
       --border-light: rgba(0, 0, 0, 0.08);
       --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.04);
       --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.07);
-      --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.14);
-      --radius-xl: 24px;
-      --radius-lg: 18px;
-      --radius-md: 12px;
+      --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.16);
+      --radius-xl: 22px;
+      --radius-lg: 16px;
       --spring: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
-    body {
+    html, body {
       margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
       background:
         radial-gradient(circle at 12% 10%, rgba(0, 113, 227, 0.08), transparent 36%),
         radial-gradient(circle at 88% 18%, rgba(175, 82, 222, 0.07), transparent 34%),
-        radial-gradient(circle at 50% 92%, rgba(52, 199, 89, 0.06), transparent 40%),
         var(--bg-base);
       color: var(--text-primary);
-      min-height: 100vh;
-      overflow-x: hidden;
+      min-height: 100dvh;
     }
 
     /* Glass Header */
@@ -53,116 +54,111 @@
       z-index: 40;
       backdrop-filter: saturate(180%) blur(20px);
       -webkit-backdrop-filter: saturate(180%) blur(20px);
-      background: rgba(245, 245, 247, 0.78);
+      background: rgba(245, 245, 247, 0.85);
       border-bottom: 1px solid var(--border-light);
+      padding-top: env(safe-area-inset-top);
     }
 
     .topbar-inner {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 12px 18px;
+      padding: 10px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
     }
 
     .brand-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
       background: linear-gradient(135deg, #0071e3, #5e5ce6);
       color: #fff;
       display: grid;
       place-items: center;
-      font-size: 19px;
-      box-shadow: 0 6px 16px rgba(0, 113, 227, 0.28);
+      font-size: 17px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 113, 227, 0.25);
     }
 
     .brand-title {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 700;
       letter-spacing: -0.02em;
       margin: 0;
     }
 
     .brand-sub {
-      font-size: 12px;
+      font-size: 11px;
       color: var(--text-secondary);
       margin: 1px 0 0;
     }
 
     /* Apple Segmented Control */
     .segmented {
-      position: relative;
-      display: inline-flex;
+      display: flex;
       background: rgba(118, 118, 128, 0.12);
       padding: 4px;
-      border-radius: 14px;
+      border-radius: 13px;
       gap: 4px;
     }
 
     .seg-btn {
-      position: relative;
-      z-index: 2;
       border: none;
       background: transparent;
-      padding: 8px 15px;
-      border-radius: 10px;
-      font-size: 13.5px;
+      padding: 8px 13px;
+      border-radius: 9px;
+      font-size: 13px;
       font-weight: 600;
       color: var(--text-secondary);
       cursor: pointer;
-      transition: all 0.28s var(--spring);
+      transition: all 0.25s var(--spring);
       display: flex;
       align-items: center;
-      gap: 6px;
+      justify-content: center;
+      gap: 5px;
       white-space: nowrap;
     }
 
     .seg-btn.active {
       background: #fff;
       color: var(--text-primary);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1), 0 0 1px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
     }
 
     .top-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .pill-btn {
       border: 1px solid var(--border-light);
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.94);
       color: var(--text-primary);
-      padding: 8px 13px;
+      padding: 7px 12px;
       border-radius: 999px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      transition: transform 0.2s var(--spring), background 0.2s, box-shadow 0.2s;
+      gap: 5px;
+      transition: transform 0.18s var(--spring), background 0.18s;
       box-shadow: var(--shadow-sm);
-    }
-
-    .pill-btn:hover {
-      background: #fff;
-      transform: translateY(-1px);
-      box-shadow: var(--shadow-md);
+      white-space: nowrap;
     }
 
     .pill-btn:active {
-      transform: scale(0.96);
+      transform: scale(0.95);
     }
 
     .pill-btn.primary {
@@ -171,56 +167,85 @@
       border-color: transparent;
     }
 
-    .pill-btn.primary:hover {
-      background: var(--accent-blue-hover);
+    /* Mobile Header Responsive Fix */
+    @media (max-width: 768px) {
+      .topbar-inner {
+        padding: 10px 12px;
+        gap: 8px;
+      }
+      .segmented {
+        order: 3;
+        width: 100%;
+      }
+      .seg-btn {
+        flex: 1;
+        padding: 8px 6px;
+        font-size: 12.5px;
+      }
+      .brand-sub {
+        display: none;
+      }
     }
 
-    /* Main Layout */
+    /* Main Container */
     .container {
+      width: 100%;
       max-width: 1120px;
       margin: 0 auto;
-      padding: 20px 18px 60px;
+      padding: 14px 12px calc(48px + env(safe-area-inset-bottom));
     }
 
-    /* Quick Instruction Banner */
+    /* Instruction Banner */
     .guide-banner {
       background: var(--bg-elevated);
       backdrop-filter: blur(16px);
       border: 1px solid var(--border-light);
       border-radius: var(--radius-lg);
-      padding: 14px 18px;
-      margin-bottom: 20px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 10px;
       box-shadow: var(--shadow-sm);
-      animation: fadeSlideUp 0.45s var(--spring);
     }
 
     .guide-banner-text {
       display: flex;
       align-items: center;
-      gap: 12px;
-      font-size: 14px;
+      gap: 10px;
+      font-size: 13px;
       color: var(--text-primary);
-      line-height: 1.45;
+      line-height: 1.4;
     }
 
     .guide-badge {
       background: rgba(0, 113, 227, 0.12);
       color: var(--accent-blue);
       font-weight: 700;
-      font-size: 12px;
-      padding: 4px 10px;
+      font-size: 11.5px;
+      padding: 4px 9px;
       border-radius: 999px;
       white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 600px) {
+      .guide-banner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .guide-banner-text {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
     }
 
     /* Views */
     .view-section {
       display: none;
-      animation: fadeSlideUp 0.4s var(--spring);
+      animation: fadeSlideUp 0.35s var(--spring);
     }
 
     .view-section.active {
@@ -228,21 +253,15 @@
     }
 
     @keyframes fadeSlideUp {
-      from {
-        opacity: 0;
-        transform: translateY(14px) scale(0.99);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Cards & Grid */
+    /* Grids & Cards */
     .game-grid {
       display: grid;
       grid-template-columns: 1.35fr 0.95fr;
-      gap: 20px;
+      gap: 16px;
       align-items: start;
     }
 
@@ -253,24 +272,26 @@
     }
 
     .card {
+      width: 100%;
       background: var(--bg-card);
       border: 1px solid var(--border-light);
       border-radius: var(--radius-xl);
-      padding: 20px;
+      padding: 16px;
       box-shadow: var(--shadow-md);
+      overflow: hidden;
     }
 
     .card-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 16px;
+      gap: 8px;
+      margin-bottom: 12px;
       flex-wrap: wrap;
     }
 
     .card-title {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 700;
       letter-spacing: -0.02em;
       margin: 0;
@@ -279,37 +300,37 @@
     .stats-row {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
     }
 
     .stat-chip {
       background: #f5f5f7;
-      padding: 6px 12px;
+      padding: 5px 10px;
       border-radius: 999px;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 600;
       color: var(--text-secondary);
       font-variant-numeric: tabular-nums;
     }
 
-    /* Word Search Board */
+    /* Word Search Board — Full Responsive Fit */
     .ws-board-wrap {
+      width: 100%;
       display: flex;
       justify-content: center;
-      padding: 6px 0;
     }
 
     .ws-board {
       display: grid;
       grid-template-columns: repeat(12, 1fr);
-      gap: 4px;
+      gap: 3px;
       width: 100%;
-      max-width: 490px;
+      max-width: 480px;
       aspect-ratio: 1 / 1;
       background: #f2f2f7;
-      padding: 8px;
-      border-radius: 20px;
+      padding: 6px;
+      border-radius: 16px;
       touch-action: none;
       user-select: none;
       -webkit-user-select: none;
@@ -317,21 +338,21 @@
 
     .ws-cell {
       background: #ffffff;
-      border-radius: 9px;
+      border-radius: 7px;
       display: grid;
       place-items: center;
       font-weight: 700;
-      font-size: clamp(13px, 2.5vw, 18px);
+      font-size: clamp(12px, 3.3vw, 18px);
       color: var(--text-primary);
       cursor: pointer;
-      transition: transform 0.14s var(--spring), background 0.16s, color 0.16s;
+      transition: transform 0.12s var(--spring), background 0.15s;
       box-shadow: 0 1px 2px rgba(0,0,0,0.04);
     }
 
     .ws-cell.selecting {
       background: var(--accent-blue) !important;
       color: #fff !important;
-      transform: scale(1.08);
+      transform: scale(1.07);
       z-index: 2;
     }
 
@@ -341,61 +362,61 @@
 
     @keyframes pulseHint {
       0%, 100% { background: #fff; transform: scale(1); }
-      50% { background: #ff9500; color: #fff; transform: scale(1.14); }
+      50% { background: #ff9500; color: #fff; transform: scale(1.12); }
     }
 
     .word-chips {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 7px;
     }
 
     .word-chip {
-      padding: 8px 14px;
-      border-radius: 12px;
+      padding: 7px 12px;
+      border-radius: 10px;
       background: #f5f5f7;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 600;
       color: var(--text-primary);
-      transition: all 0.3s var(--spring);
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
 
     .word-chip.found {
       text-decoration: line-through;
       opacity: 0.72;
-      transform: scale(0.97);
     }
 
-    /* Crossword Board */
+    /* Crossword Board — Zero Overflow Responsive Fit */
     .cw-board-wrap {
-      overflow-x: auto;
+      width: 100%;
       display: flex;
       justify-content: center;
-      padding: 4px 0;
     }
 
     .cw-grid {
       display: grid;
-      grid-template-columns: repeat(13, minmax(24px, 36px));
-      grid-template-rows: repeat(11, minmax(24px, 36px));
-      gap: 3px;
+      grid-template-columns: repeat(13, 1fr);
+      gap: 2px;
+      width: 100%;
+      max-width: 500px;
+      aspect-ratio: 13 / 11;
       background: #1d1d1f;
-      padding: 8px;
-      border-radius: 18px;
+      padding: 5px;
+      border-radius: 14px;
       user-select: none;
+      -webkit-user-select: none;
     }
 
     .cw-cell {
       position: relative;
-      border-radius: 6px;
+      border-radius: 4px;
       display: grid;
       place-items: center;
       font-weight: 700;
-      font-size: clamp(12px, 2.2vw, 16px);
-      transition: background 0.16s, transform 0.14s var(--spring);
+      font-size: clamp(11px, 2.9vw, 16px);
+      overflow: hidden;
     }
 
     .cw-cell.black {
@@ -419,7 +440,6 @@
     .cw-cell.selected {
       background: var(--accent-blue);
       color: #ffffff;
-      transform: scale(1.06);
       z-index: 2;
     }
 
@@ -435,37 +455,81 @@
 
     .cw-num {
       position: absolute;
-      top: 2px;
-      left: 3px;
-      font-size: 9px;
+      top: 1px;
+      left: 2px;
+      font-size: clamp(7px, 1.8vw, 9px);
       font-weight: 700;
       line-height: 1;
       opacity: 0.75;
     }
 
+    /* Virtual Turkish Keyboard — Anti-Zoom & Full Width */
+    .v-keyboard {
+      margin-top: 12px;
+      width: 100%;
+      background: #e5e5ea;
+      padding: 6px 4px;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      touch-action: manipulation;
+      user-select: none;
+    }
+
+    .vk-row {
+      display: flex;
+      justify-content: center;
+      gap: 3px;
+      width: 100%;
+    }
+
+    .vk-key {
+      flex: 1;
+      min-width: 0;
+      height: 42px;
+      padding: 0;
+      border: none;
+      border-radius: 7px;
+      background: #ffffff;
+      color: var(--text-primary);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
+      touch-action: manipulation;
+    }
+
+    .vk-key:active {
+      background: #d1d1d6;
+      transform: scale(0.94);
+    }
+
+    .vk-key.wide {
+      flex: 1.45;
+      background: #aeaeb2;
+      color: #fff;
+      font-size: 14px;
+    }
+
     .clue-group-title {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--text-tertiary);
-      margin: 12px 0 8px;
+      margin: 10px 0 6px;
     }
 
     .clue-item {
-      padding: 10px 12px;
-      border-radius: 12px;
+      padding: 9px 11px;
+      border-radius: 11px;
       background: #f5f5f7;
-      margin-bottom: 7px;
-      font-size: 13.5px;
+      margin-bottom: 6px;
+      font-size: 13px;
       line-height: 1.4;
       cursor: pointer;
-      transition: background 0.2s, transform 0.2s var(--spring);
       border: 1.5px solid transparent;
-    }
-
-    .clue-item:hover {
-      background: #ebebef;
     }
 
     .clue-item.active {
@@ -478,55 +542,11 @@
       color: #166534;
     }
 
-    /* Virtual Turkish Keyboard */
-    .v-keyboard {
-      margin-top: 14px;
-      background: #e5e5ea;
-      padding: 8px 6px;
-      border-radius: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .vk-row {
-      display: flex;
-      justify-content: center;
-      gap: 4px;
-    }
-
-    .vk-key {
-      flex: 1;
-      max-width: 38px;
-      height: 40px;
-      border: none;
-      border-radius: 8px;
-      background: #ffffff;
-      color: var(--text-primary);
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
-      transition: transform 0.1s, background 0.1s;
-    }
-
-    .vk-key:active {
-      transform: scale(0.92);
-      background: #d1d1d6;
-    }
-
-    .vk-key.wide {
-      max-width: 64px;
-      background: #aeaeb2;
-      color: #fff;
-      font-size: 13px;
-    }
-
-    /* Blog Studio */
+    /* Blog Studio — 16px Font Prevent iOS/Android Auto-Zoom */
     .blog-grid {
       display: grid;
       grid-template-columns: 1.05fr 0.95fr;
-      gap: 20px;
+      gap: 16px;
       align-items: start;
     }
 
@@ -540,10 +560,10 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
-    @media (max-width: 520px) {
+    @media (max-width: 540px) {
       .field-row {
         grid-template-columns: 1fr;
       }
@@ -553,67 +573,62 @@
       width: 100%;
       border: 1.5px solid #e5e5ea;
       background: #f9f9fb;
-      border-radius: 13px;
-      padding: 11px 14px;
-      font-size: 14.5px;
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 16px !important; /* 16px zorunlu: telefonda ekranın yakınlaşmasını tamamen önler */
       color: var(--text-primary);
       outline: none;
-      transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+      appearance: none;
+      -webkit-appearance: none;
     }
 
     .apple-input:focus, .apple-textarea:focus, .apple-select:focus {
       border-color: var(--accent-blue);
       background: #ffffff;
-      box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.12);
+      box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.14);
     }
 
     .apple-textarea {
-      min-height: 155px;
+      min-height: 145px;
       resize: vertical;
-      line-height: 1.6;
+      line-height: 1.55;
     }
 
     .starter-pills {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin: 10px 0 12px;
+      margin: 8px 0 10px;
     }
 
     .starter-pill {
       border: 1px solid var(--border-light);
       background: #f5f5f7;
       border-radius: 999px;
-      padding: 6px 11px;
-      font-size: 12.5px;
+      padding: 6px 10px;
+      font-size: 12px;
       font-weight: 500;
       color: var(--text-secondary);
       cursor: pointer;
-      transition: all 0.2s var(--spring);
-    }
-
-    .starter-pill:hover {
-      background: #e8f2ff;
-      color: var(--accent-blue);
     }
 
     .sentence-meter {
-      margin: 12px 0 16px;
+      margin: 10px 0 14px;
       background: #f5f5f7;
-      padding: 12px 14px;
-      border-radius: 14px;
+      padding: 11px 13px;
+      border-radius: 13px;
     }
 
     .meter-top {
       display: flex;
       justify-content: space-between;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
-      margin-bottom: 7px;
+      margin-bottom: 6px;
     }
 
     .meter-bar {
-      height: 8px;
+      height: 7px;
       background: #e5e5ea;
       border-radius: 999px;
       overflow: hidden;
@@ -624,7 +639,7 @@
       width: 0%;
       background: var(--accent-orange);
       border-radius: 999px;
-      transition: width 0.35s var(--spring), background 0.35s;
+      transition: width 0.3s var(--spring), background 0.3s;
     }
 
     .meter-fill.ideal {
@@ -635,43 +650,36 @@
     .feed-list {
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      max-height: 540px;
+      gap: 10px;
+      max-height: 520px;
       overflow-y: auto;
-      padding-right: 4px;
     }
 
     .post-card {
       background: #f9f9fb;
       border: 1px solid var(--border-light);
-      border-radius: 16px;
-      padding: 14px 16px;
-      transition: transform 0.2s var(--spring);
-    }
-
-    .post-card:hover {
-      transform: translateY(-2px);
-      background: #ffffff;
+      border-radius: 15px;
+      padding: 13px 14px;
     }
 
     .post-meta {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       margin-bottom: 6px;
       flex-wrap: wrap;
     }
 
     .post-author {
       font-weight: 700;
-      font-size: 14px;
+      font-size: 13.5px;
     }
 
     .post-topic {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 600;
-      padding: 3px 9px;
+      padding: 3px 8px;
       border-radius: 999px;
       background: rgba(0, 113, 227, 0.1);
       color: var(--accent-blue);
@@ -679,92 +687,74 @@
 
     .post-body {
       font-size: 14px;
-      line-height: 1.58;
+      line-height: 1.55;
       color: #2c2c2e;
       margin: 6px 0 8px;
+      word-break: break-word;
     }
 
     .post-foot {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--text-tertiary);
     }
 
     .like-btn {
-      border: none;
-      background: #fff;
       border: 1px solid var(--border-light);
+      background: #fff;
       border-radius: 999px;
       padding: 4px 10px;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
-      transition: transform 0.18s var(--spring);
     }
 
-    .like-btn:active {
-      transform: scale(1.2);
-    }
-
-    /* Interactive Guide Modal */
+    /* Onboarding Guide Modal */
     .tour-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 15, 20, 0.48);
+      background: rgba(15, 15, 20, 0.5);
       backdrop-filter: blur(6px);
       z-index: 100;
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 18px;
+      padding: 16px;
     }
 
     .tour-backdrop.open {
       display: flex;
-      animation: fadeIn 0.25s ease;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
     }
 
     .tour-modal {
       background: #ffffff;
-      border-radius: 26px;
-      max-width: 460px;
+      border-radius: 24px;
+      max-width: 420px;
       width: 100%;
-      padding: 26px;
+      padding: 22px;
       box-shadow: var(--shadow-lg);
       text-align: center;
-      animation: popIn 0.35s var(--spring);
-    }
-
-    @keyframes popIn {
-      from { opacity: 0; transform: scale(0.92) translateY(12px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
     }
 
     .tour-emoji {
-      width: 64px;
-      height: 64px;
-      border-radius: 20px;
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
       background: linear-gradient(135deg, #0071e3, #34c759);
       color: #fff;
-      font-size: 30px;
+      font-size: 28px;
       display: grid;
       place-items: center;
-      margin: 0 auto 14px;
-      box-shadow: 0 12px 24px rgba(0, 113, 227, 0.24);
+      margin: 0 auto 12px;
     }
 
     .tour-dots {
       display: flex;
       justify-content: center;
       gap: 6px;
-      margin: 16px 0 20px;
+      margin: 14px 0 18px;
     }
 
     .tour-dot {
@@ -772,28 +762,29 @@
       height: 8px;
       border-radius: 999px;
       background: #d1d1d6;
-      transition: all 0.25s var(--spring);
+      transition: all 0.25s;
     }
 
     .tour-dot.active {
-      width: 22px;
+      width: 20px;
       background: var(--accent-blue);
     }
 
     .toast {
       position: fixed;
-      bottom: 22px;
+      bottom: calc(18px + env(safe-area-inset-bottom));
       left: 50%;
-      transform: translateX(-50%) translateY(80px);
-      background: rgba(29, 29, 31, 0.92);
+      transform: translateX(-50%) translateY(90px);
+      background: rgba(29, 29, 31, 0.94);
       color: #fff;
-      padding: 11px 18px;
+      padding: 10px 16px;
       border-radius: 999px;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
       z-index: 120;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.22);
-      transition: transform 0.35s var(--spring);
+      max-width: 90vw;
+      text-align: center;
+      transition: transform 0.3s var(--spring);
       pointer-events: none;
     }
 
@@ -815,21 +806,21 @@
         </div>
       </div>
 
-      <nav class="segmented" role="tablist" aria-label="Bölümler">
+      <nav class="segmented" role="tablist">
         <button class="seg-btn active" data-tab="wordsearch" onclick="switchTab('wordsearch')">🔍 Kelime Avı</button>
-        <button class="seg-btn" data-tab="crossword" onclick="switchTab('crossword')">🧩 Çengel Bulmaca</button>
+        <button class="seg-btn" data-tab="crossword" onclick="switchTab('crossword')">🧩 Çengel</button>
         <button class="seg-btn" data-tab="blog" onclick="switchTab('blog')">✍️ Aile Blogu</button>
       </nav>
 
       <div class="top-actions">
-        <button class="pill-btn" id="soundToggleBtn" onclick="toggleSound()" title="Ses Efektleri">🔊 Ses Açık</button>
+        <button class="pill-btn" id="soundToggleBtn" onclick="toggleSound()">🔊 Ses</button>
         <button class="pill-btn primary" onclick="openTour()">✨ Rehber</button>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <!-- Dynamic Step Banner -->
+    <!-- Step Banner -->
     <div class="guide-banner">
       <div class="guide-banner-text">
         <span class="guide-badge" id="bannerBadge">1. Bölüm • Kelime Avı</span>
@@ -843,10 +834,10 @@
       <div class="game-grid">
         <div class="card">
           <div class="card-header">
-            <h2 class="card-title">Kelime Avı Tablosu (12×12)</h2>
+            <h2 class="card-title">Kelime Avı (12×12)</h2>
             <div class="stats-row">
               <span class="stat-chip" id="wsTimer">⏱ 00:00</span>
-              <span class="stat-chip" id="wsScore">0 / 9 Kelime</span>
+              <span class="stat-chip" id="wsScore">0 / 9</span>
               <button class="pill-btn" onclick="giveWsHint()">💡 İpucu</button>
               <button class="pill-btn" onclick="resetWordSearch()">↻ Sıfırla</button>
             </div>
@@ -860,8 +851,8 @@
           <div class="card-header">
             <h2 class="card-title">Bulunacak Kelimeler</h2>
           </div>
-          <p style="font-size:13.5px; color:var(--text-secondary); margin-top:0;">
-            Kelimeler yatay, dikey veya çapraz gizlenmiş olabilir. Bulduğunuz her kelime renkli kapsülle işaretlenir.
+          <p style="font-size:13px; color:var(--text-secondary); margin-top:0;">
+            Kelimeler yatay, dikey veya çapraz gizlenmiştir. Parmağınla ilk harften son harfe kaydır.
           </p>
           <div class="word-chips" id="wsWordList"></div>
         </div>
@@ -876,9 +867,9 @@
             <h2 class="card-title">Çengel Bulmaca</h2>
             <div class="stats-row">
               <span class="stat-chip" id="cwTimer">⏱ 00:00</span>
-              <span class="stat-chip" id="cwScore">0 / 9 Kelime</span>
-              <button class="pill-btn" onclick="giveCwHint()">💡 Harf Ver</button>
-              <button class="pill-btn" onclick="checkCrossword()">✓ Kontrol Et</button>
+              <span class="stat-chip" id="cwScore">0 / 9</span>
+              <button class="pill-btn" onclick="giveCwHint()">💡 Harf</button>
+              <button class="pill-btn" onclick="checkCrossword()">✓ Kontrol</button>
               <button class="pill-btn" onclick="resetCrossword()">↻ Temizle</button>
             </div>
           </div>
@@ -906,7 +897,6 @@
     <!-- VIEW 3: FAMILY BLOG -->
     <section id="view-blog" class="view-section">
       <div class="blog-grid">
-        <!-- Editor -->
         <div class="card">
           <div class="card-header">
             <h2 class="card-title">✍️ Aile Blogu Yaz</h2>
@@ -925,7 +915,7 @@
             <option value="Kültürümüzde Aile Bağları">Konu: Kültürümüzde Aile Bağları</option>
           </select>
 
-          <div style="font-size:12.5px; color:var(--text-secondary); font-weight:600;">Hızlı Cümle Başlangıçları (Tıkla Ekle):</div>
+          <div style="font-size:12px; color:var(--text-secondary); font-weight:600;">Hızlı Cümle Başlangıçları (Tıkla Ekle):</div>
           <div class="starter-pills">
             <button type="button" class="starter-pill" onclick="appendStarter('Benim için aile, hayatımın en güvenli limanıdır. ')">+ Güvenli liman</button>
             <button type="button" class="starter-pill" onclick="appendStarter('Ailemle birlikte vakit geçirmek bana her zaman mutluluk verir. ')">+ Birlikte vakit</button>
@@ -937,7 +927,7 @@
 
           <div class="sentence-meter">
             <div class="meter-top">
-              <span id="sentenceStatus">Cümle Sayısı: 0 / 5–6 Cümle</span>
+              <span id="sentenceStatus">Cümle: 0 / 5–6</span>
               <span id="sentenceHint" style="color:var(--text-secondary);">Hedef: 5–6 cümle</span>
             </div>
             <div class="meter-bar">
@@ -945,34 +935,33 @@
             </div>
           </div>
 
-          <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <button class="pill-btn primary" id="publishBtn" onclick="publishBlog()" style="flex:1; justify-content:center; padding:12px 18px; font-size:14.5px;">
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="pill-btn primary" id="publishBtn" onclick="publishBlog()" style="flex:1; justify-content:center; padding:12px 16px; font-size:14.5px;">
               🚀 Sınıf Panosunda Yayınla
             </button>
-            <button class="pill-btn" onclick="copyBlogText()" style="padding:12px 16px;">📋 Kopyala</button>
+            <button class="pill-btn" onclick="copyBlogText()" style="padding:12px 14px;">📋 Kopyala</button>
           </div>
         </div>
 
-        <!-- Live Class Wall -->
         <div class="card">
           <div class="card-header">
             <h2 class="card-title">📌 Sınıf Blog Panosu</h2>
             <button class="pill-btn" onclick="loadPostsFromSheet(true)">↻ Yenile</button>
           </div>
           <div class="feed-list" id="blogFeed">
-            <div style="text-align:center; padding:30px; color:var(--text-secondary);">Yazılar yükleniyor...</div>
+            <div style="text-align:center; padding:24px; color:var(--text-secondary);">Yazılar yükleniyor...</div>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Interactive Onboarding Guide Modal -->
+  <!-- Interactive Guide Modal -->
   <div class="tour-backdrop" id="tourBackdrop">
     <div class="tour-modal">
       <div class="tour-emoji" id="tourEmoji">👋</div>
-      <h2 id="tourTitle" style="margin:0 0 8px; font-size:21px; letter-spacing:-0.02em;">Hoş Geldin!</h2>
-      <p id="tourBody" style="margin:0; font-size:14.5px; line-height:1.6; color:var(--text-secondary);"></p>
+      <h2 id="tourTitle" style="margin:0 0 8px; font-size:20px;">Hoş Geldin!</h2>
+      <p id="tourBody" style="margin:0; font-size:14px; line-height:1.55; color:var(--text-secondary);"></p>
       <div class="tour-dots" id="tourDots"></div>
       <div style="display:flex; gap:10px; justify-content:center;">
         <button class="pill-btn" onclick="closeTour()">Kapat</button>
@@ -986,8 +975,18 @@
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwSrPXG9ZnFit7yWBXT1uOP4P9BevYK2yJZtWgxkvsq8lN5dGh2RvlYUsrr40xubeGxHA/exec";
 
+    /* Çift dokunmada iOS/Android yakınlaştırmasını tamamen kilitle */
+    let lastTouchEnd = 0;
+    document.addEventListener("touchend", (e) => {
+      const now = Date.now();
+      if (now - lastTouchEnd <= 300) {
+        e.preventDefault();
+      }
+      lastTouchEnd = now;
+    }, { passive: false });
+
     /* =========================================================
-       WEB AUDIO API — APPLE TARZI YUMUŞAK SES EFEKTLERİ
+       WEB AUDIO API — SES EFEKTLERİ
        ========================================================= */
     let soundEnabled = true;
     let audioCtx = null;
@@ -997,9 +996,7 @@
         const Ctx = window.AudioContext || window.webkitAudioContext;
         if (Ctx) audioCtx = new Ctx();
       }
-      if (audioCtx && audioCtx.state === "suspended") {
-        audioCtx.resume();
-      }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
       return audioCtx;
     }
 
@@ -1070,7 +1067,7 @@
     function toggleSound() {
       soundEnabled = !soundEnabled;
       const btn = document.getElementById("soundToggleBtn");
-      btn.textContent = soundEnabled ? "🔊 Ses Açık" : "🔇 Sessiz";
+      btn.textContent = soundEnabled ? "🔊 Ses" : "🔇 Sessiz";
       if (soundEnabled) playSound("tap");
       showToast(soundEnabled ? "Ses efektleri açıldı" : "Ses efektleri kapatıldı");
     }
@@ -1080,11 +1077,11 @@
       t.textContent = msg;
       t.classList.add("show");
       clearTimeout(t._timer);
-      t._timer = setTimeout(() => t.classList.remove("show"), 2600);
+      t._timer = setTimeout(() => t.classList.remove("show"), 2500);
     }
 
     /* =========================================================
-       NAVIGATION & BANNER UPDATES
+       NAVIGATION
        ========================================================= */
     const TAB_INFO = {
       wordsearch: {
@@ -1093,7 +1090,7 @@
       },
       crossword: {
         badge: "2. Bölüm • Çengel Bulmaca",
-        desc: "Soldan sağa ve yukarıdan aşağıya soruları okuyun; kutucuğa tıklayıp klavye veya alttaki Türkçe tuşlarla doldurun."
+        desc: "Soldan sağa ve yukarıdan aşağıya soruları okuyun; kutucuğa dokunup alttaki Türkçe tuşlarla doldurun."
       },
       blog: {
         badge: "3. Bölüm • Aile Blogu",
@@ -1112,7 +1109,7 @@
     }
 
     /* =========================================================
-       INTERACTIVE ONBOARDING GUIDE (REHBER)
+       REHBER TURU
        ========================================================= */
     const TOUR_STEPS = [
       {
@@ -1123,17 +1120,17 @@
       {
         emoji: "🔍",
         title: "1. Kelime Avı Nasıl Oynanır?",
-        body: "12×12 harf tablosunda gizlenen DAYANIŞMA, TÖRE, SOYAĞACI gibi 9 kelimeyi bul. İlk harfe basılı tutup son harfe kadar sürüklemen yeterli!"
+        body: "12×12 harf tablosunda gizlenen DAYANIŞMA, TÖRE, SOYAĞACI gibi 9 kelimeyi bul. İlk harfe dokunup son harfe kadar parmağını kaydırman yeterli!"
       },
       {
         emoji: "🧩",
         title: "2. Çengel Bulmaca",
-        body: "Sorulara tıklayarak ilgili satır veya sütunu seçebilirsin. Telefondan giriyorsan ekranın altındaki Türkçe sanal klavyeyi rahatça kullanabilirsin."
+        body: "Sorulara dokunarak ilgili satır veya sütunu seçebilir, ekranın altındaki Türkçe sanal klavyeyi rahatça kullanabilirsin."
       },
       {
         emoji: "✍️",
         title: "3. Aile Blogunu Yayınla",
-        body: "Aile Blogu sekmesinde adını yaz, 5–6 cümlelik metnini oluştur ve 'Sınıf Panosunda Yayınla' butonuna bas. Yazın anında sınıf panosuna düşer!"
+        body: "Aile Blogu sekmesinde adını yaz, 5–6 cümlelik metnini oluştur ve 'Sınıf Panosunda Yayınla' butonuna bas!"
       }
     ];
     let tourIndex = 0;
@@ -1176,7 +1173,7 @@
     }
 
     /* =========================================================
-       GAME 1: KELİME AVI (ORİJİNAL 12x12 PDF MATRİSİ)
+       GAME 1: KELİME AVI
        ========================================================= */
     const WS_GRID = [
       ["Q","Y","Q","K","A","Ş","U","K","T","X","F","İ"],
@@ -1294,7 +1291,7 @@
         wsFound.set(match.word, wsCurrentPath.map(p => `${p.r},${p.c}`));
         applyWsFoundColors();
         renderWsWordList();
-        document.getElementById("wsScore").textContent = `${wsFound.size} / 9 Kelime`;
+        document.getElementById("wsScore").textContent = `${wsFound.size} / 9`;
         if (wsFound.size === WS_WORDS.length) {
           playSound("win");
           showToast("🎉 Tebrikler! Kelime Avı bulmacasını tamamladın!");
@@ -1370,7 +1367,7 @@
       wsSeconds = 0;
       applyWsFoundColors();
       renderWsWordList();
-      document.getElementById("wsScore").textContent = "0 / 9 Kelime";
+      document.getElementById("wsScore").textContent = "0 / 9";
     }
 
     function startWsTimer() {
@@ -1385,7 +1382,7 @@
     }
 
     /* =========================================================
-       GAME 2: ÇENGEL BULMACA (ORİJİNAL 9 KELİME ŞABLONU)
+       GAME 2: ÇENGEL BULMACA
        ========================================================= */
     const CW_WORDS = [
       { id: 1, dir: "across", r: 0, c: 0, answer: "ÇEKİRDEK AİLE", clue: "1. Anne, baba ve çocuklardan oluşan günümüzün yaygın aile modeli" },
@@ -1463,7 +1460,6 @@
             div.className = "cw-cell black";
           } else if (info.isSpace) {
             div.className = "cw-cell space";
-            div.title = "Kelime arası boşluk";
           } else {
             div.className = "cw-cell active-cell";
             if (activeCells.has(key)) div.classList.add("in-word");
@@ -1653,7 +1649,7 @@
         if (el) el.classList.toggle("solved", ok);
         if (ok) solvedCount++;
       });
-      document.getElementById("cwScore").textContent = `${solvedCount} / 9 Kelime`;
+      document.getElementById("cwScore").textContent = `${solvedCount} / 9`;
     }
 
     function resetCrossword() {
@@ -1675,7 +1671,7 @@
     }
 
     /* =========================================================
-       GAME 3: AİLE BLOGU & GOOGLE SHEETS ENTEGRASYONU
+       GAME 3: AİLE BLOGU & GOOGLE SHEETS
        ========================================================= */
     function countSentences(text) {
       const cleaned = text.trim();
@@ -1688,7 +1684,6 @@
       playSound("tap");
       const ta = document.getElementById("blogText");
       ta.value = (ta.value ? ta.value.trim() + " " : "") + sentence;
-      ta.focus();
       updateSentenceMeter();
     }
 
@@ -1699,7 +1694,7 @@
       const status = document.getElementById("sentenceStatus");
       const hint = document.getElementById("sentenceHint");
 
-      status.textContent = `Cümle Sayısı: ${count} / 5–6 Cümle`;
+      status.textContent = `Cümle: ${count} / 5–6`;
       const pct = Math.min(100, (count / 6) * 100);
       fill.style.width = pct + "%";
 
@@ -1709,7 +1704,7 @@
         hint.style.color = "var(--accent-green)";
       } else if (count > 6) {
         fill.classList.remove("ideal");
-        hint.textContent = "Biraz kısaltabilirsin (5–6 cümle önerilir)";
+        hint.textContent = "Biraz kısaltabilirsin";
         hint.style.color = "var(--accent-orange)";
       } else {
         fill.classList.remove("ideal");
@@ -1834,7 +1829,7 @@
     }
 
     /* =========================================================
-       INIT ON LOAD
+       INIT
        ========================================================= */
     document.addEventListener("DOMContentLoaded", () => {
       initWordSearch();
