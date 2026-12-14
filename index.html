@@ -1,0 +1,1849 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Aile ve Kültür Atölyesi — Etkileşimli Bulmaca & Sınıf Blogu</title>
+  <style>
+    :root {
+      --bg-base: #f5f5f7;
+      --bg-elevated: rgba(255, 255, 255, 0.82);
+      --bg-card: #ffffff;
+      --text-primary: #1d1d1f;
+      --text-secondary: #6e6e73;
+      --text-tertiary: #86868b;
+      --accent-blue: #0071e3;
+      --accent-blue-hover: #0077ed;
+      --accent-green: #34c759;
+      --accent-orange: #ff9500;
+      --accent-purple: #af52de;
+      --accent-pink: #ff2d55;
+      --border-light: rgba(0, 0, 0, 0.08);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.07);
+      --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.14);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --spring: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(0, 113, 227, 0.08), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(175, 82, 222, 0.07), transparent 34%),
+        radial-gradient(circle at 50% 92%, rgba(52, 199, 89, 0.06), transparent 40%),
+        var(--bg-base);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Glass Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      background: rgba(245, 245, 247, 0.78);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #0071e3, #5e5ce6);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 19px;
+      box-shadow: 0 6px 16px rgba(0, 113, 227, 0.28);
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin: 1px 0 0;
+    }
+
+    /* Apple Segmented Control */
+    .segmented {
+      position: relative;
+      display: inline-flex;
+      background: rgba(118, 118, 128, 0.12);
+      padding: 4px;
+      border-radius: 14px;
+      gap: 4px;
+    }
+
+    .seg-btn {
+      position: relative;
+      z-index: 2;
+      border: none;
+      background: transparent;
+      padding: 8px 15px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.28s var(--spring);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .seg-btn.active {
+      background: #fff;
+      color: var(--text-primary);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1), 0 0 1px rgba(0, 0, 0, 0.08);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      border: 1px solid var(--border-light);
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--text-primary);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.2s var(--spring), background 0.2s, box-shadow 0.2s;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pill-btn:hover {
+      background: #fff;
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .pill-btn:active {
+      transform: scale(0.96);
+    }
+
+    .pill-btn.primary {
+      background: var(--accent-blue);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .pill-btn.primary:hover {
+      background: var(--accent-blue-hover);
+    }
+
+    /* Main Layout */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 18px 60px;
+    }
+
+    /* Quick Instruction Banner */
+    .guide-banner {
+      background: var(--bg-elevated);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+      animation: fadeSlideUp 0.45s var(--spring);
+    }
+
+    .guide-banner-text {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--text-primary);
+      line-height: 1.45;
+    }
+
+    .guide-badge {
+      background: rgba(0, 113, 227, 0.12);
+      color: var(--accent-blue);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Views */
+    .view-section {
+      display: none;
+      animation: fadeSlideUp 0.4s var(--spring);
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Cards & Grid */
+    .game-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .game-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+
+    .stats-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stat-chip {
+      background: #f5f5f7;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Word Search Board */
+    .ws-board-wrap {
+      display: flex;
+      justify-content: center;
+      padding: 6px 0;
+    }
+
+    .ws-board {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 4px;
+      width: 100%;
+      max-width: 490px;
+      aspect-ratio: 1 / 1;
+      background: #f2f2f7;
+      padding: 8px;
+      border-radius: 20px;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .ws-cell {
+      background: #ffffff;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: clamp(13px, 2.5vw, 18px);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: transform 0.14s var(--spring), background 0.16s, color 0.16s;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    }
+
+    .ws-cell.selecting {
+      background: var(--accent-blue) !important;
+      color: #fff !important;
+      transform: scale(1.08);
+      z-index: 2;
+    }
+
+    .ws-cell.hint-flash {
+      animation: pulseHint 1.2s ease-in-out 2;
+    }
+
+    @keyframes pulseHint {
+      0%, 100% { background: #fff; transform: scale(1); }
+      50% { background: #ff9500; color: #fff; transform: scale(1.14); }
+    }
+
+    .word-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .word-chip {
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: #f5f5f7;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      transition: all 0.3s var(--spring);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .word-chip.found {
+      text-decoration: line-through;
+      opacity: 0.72;
+      transform: scale(0.97);
+    }
+
+    /* Crossword Board */
+    .cw-board-wrap {
+      overflow-x: auto;
+      display: flex;
+      justify-content: center;
+      padding: 4px 0;
+    }
+
+    .cw-grid {
+      display: grid;
+      grid-template-columns: repeat(13, minmax(24px, 36px));
+      grid-template-rows: repeat(11, minmax(24px, 36px));
+      gap: 3px;
+      background: #1d1d1f;
+      padding: 8px;
+      border-radius: 18px;
+      user-select: none;
+    }
+
+    .cw-cell {
+      position: relative;
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: clamp(12px, 2.2vw, 16px);
+      transition: background 0.16s, transform 0.14s var(--spring);
+    }
+
+    .cw-cell.black {
+      background: transparent;
+    }
+
+    .cw-cell.space {
+      background: #d1d1d6;
+    }
+
+    .cw-cell.active-cell {
+      background: #ffffff;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .cw-cell.in-word {
+      background: #e5f1ff;
+    }
+
+    .cw-cell.selected {
+      background: var(--accent-blue);
+      color: #ffffff;
+      transform: scale(1.06);
+      z-index: 2;
+    }
+
+    .cw-cell.correct {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .cw-cell.wrong {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .cw-num {
+      position: absolute;
+      top: 2px;
+      left: 3px;
+      font-size: 9px;
+      font-weight: 700;
+      line-height: 1;
+      opacity: 0.75;
+    }
+
+    .clue-group-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-tertiary);
+      margin: 12px 0 8px;
+    }
+
+    .clue-item {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #f5f5f7;
+      margin-bottom: 7px;
+      font-size: 13.5px;
+      line-height: 1.4;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s var(--spring);
+      border: 1.5px solid transparent;
+    }
+
+    .clue-item:hover {
+      background: #ebebef;
+    }
+
+    .clue-item.active {
+      background: #eef6ff;
+      border-color: var(--accent-blue);
+    }
+
+    .clue-item.solved {
+      background: #eefbf3;
+      color: #166534;
+    }
+
+    /* Virtual Turkish Keyboard */
+    .v-keyboard {
+      margin-top: 14px;
+      background: #e5e5ea;
+      padding: 8px 6px;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .vk-row {
+      display: flex;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .vk-key {
+      flex: 1;
+      max-width: 38px;
+      height: 40px;
+      border: none;
+      border-radius: 8px;
+      background: #ffffff;
+      color: var(--text-primary);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
+      transition: transform 0.1s, background 0.1s;
+    }
+
+    .vk-key:active {
+      transform: scale(0.92);
+      background: #d1d1d6;
+    }
+
+    .vk-key.wide {
+      max-width: 64px;
+      background: #aeaeb2;
+      color: #fff;
+      font-size: 13px;
+    }
+
+    /* Blog Studio */
+    .blog-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .blog-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 520px) {
+      .field-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .apple-input, .apple-textarea, .apple-select {
+      width: 100%;
+      border: 1.5px solid #e5e5ea;
+      background: #f9f9fb;
+      border-radius: 13px;
+      padding: 11px 14px;
+      font-size: 14.5px;
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+    }
+
+    .apple-input:focus, .apple-textarea:focus, .apple-select:focus {
+      border-color: var(--accent-blue);
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.12);
+    }
+
+    .apple-textarea {
+      min-height: 155px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    .starter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 10px 0 12px;
+    }
+
+    .starter-pill {
+      border: 1px solid var(--border-light);
+      background: #f5f5f7;
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.2s var(--spring);
+    }
+
+    .starter-pill:hover {
+      background: #e8f2ff;
+      color: var(--accent-blue);
+    }
+
+    .sentence-meter {
+      margin: 12px 0 16px;
+      background: #f5f5f7;
+      padding: 12px 14px;
+      border-radius: 14px;
+    }
+
+    .meter-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 7px;
+    }
+
+    .meter-bar {
+      height: 8px;
+      background: #e5e5ea;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent-orange);
+      border-radius: 999px;
+      transition: width 0.35s var(--spring), background 0.35s;
+    }
+
+    .meter-fill.ideal {
+      background: var(--accent-green);
+    }
+
+    /* Blog Feed */
+    .feed-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 540px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .post-card {
+      background: #f9f9fb;
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 14px 16px;
+      transition: transform 0.2s var(--spring);
+    }
+
+    .post-card:hover {
+      transform: translateY(-2px);
+      background: #ffffff;
+    }
+
+    .post-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .post-author {
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .post-topic {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(0, 113, 227, 0.1);
+      color: var(--accent-blue);
+    }
+
+    .post-body {
+      font-size: 14px;
+      line-height: 1.58;
+      color: #2c2c2e;
+      margin: 6px 0 8px;
+    }
+
+    .post-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-tertiary);
+    }
+
+    .like-btn {
+      border: none;
+      background: #fff;
+      border: 1px solid var(--border-light);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.18s var(--spring);
+    }
+
+    .like-btn:active {
+      transform: scale(1.2);
+    }
+
+    /* Interactive Guide Modal */
+    .tour-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 15, 20, 0.48);
+      backdrop-filter: blur(6px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .tour-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .tour-modal {
+      background: #ffffff;
+      border-radius: 26px;
+      max-width: 460px;
+      width: 100%;
+      padding: 26px;
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+      animation: popIn 0.35s var(--spring);
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.92) translateY(12px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .tour-emoji {
+      width: 64px;
+      height: 64px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #0071e3, #34c759);
+      color: #fff;
+      font-size: 30px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 14px;
+      box-shadow: 0 12px 24px rgba(0, 113, 227, 0.24);
+    }
+
+    .tour-dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin: 16px 0 20px;
+    }
+
+    .tour-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #d1d1d6;
+      transition: all 0.25s var(--spring);
+    }
+
+    .tour-dot.active {
+      width: 22px;
+      background: var(--accent-blue);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: rgba(29, 29, 31, 0.92);
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      z-index: 120;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.22);
+      transition: transform 0.35s var(--spring);
+      pointer-events: none;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">🏡</div>
+        <div>
+          <h1 class="brand-title">Aile ve Kültür Atölyesi</h1>
+          <p class="brand-sub">Etkileşimli Bulmaca & Sınıf Blog Stüdyosu</p>
+        </div>
+      </div>
+
+      <nav class="segmented" role="tablist" aria-label="Bölümler">
+        <button class="seg-btn active" data-tab="wordsearch" onclick="switchTab('wordsearch')">🔍 Kelime Avı</button>
+        <button class="seg-btn" data-tab="crossword" onclick="switchTab('crossword')">🧩 Çengel Bulmaca</button>
+        <button class="seg-btn" data-tab="blog" onclick="switchTab('blog')">✍️ Aile Blogu</button>
+      </nav>
+
+      <div class="top-actions">
+        <button class="pill-btn" id="soundToggleBtn" onclick="toggleSound()" title="Ses Efektleri">🔊 Ses Açık</button>
+        <button class="pill-btn primary" onclick="openTour()">✨ Rehber</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Dynamic Step Banner -->
+    <div class="guide-banner">
+      <div class="guide-banner-text">
+        <span class="guide-badge" id="bannerBadge">1. Bölüm • Kelime Avı</span>
+        <span id="bannerDesc">Tablodaki 9 gizli aile kavramını bulmak için ilk harften son harfe doğru parmağınızla veya fareyle sürükleyin.</span>
+      </div>
+      <button class="pill-btn" onclick="openTour()">Nasıl Oynanır?</button>
+    </div>
+
+    <!-- VIEW 1: WORD SEARCH -->
+    <section id="view-wordsearch" class="view-section active">
+      <div class="game-grid">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Kelime Avı Tablosu (12×12)</h2>
+            <div class="stats-row">
+              <span class="stat-chip" id="wsTimer">⏱ 00:00</span>
+              <span class="stat-chip" id="wsScore">0 / 9 Kelime</span>
+              <button class="pill-btn" onclick="giveWsHint()">💡 İpucu</button>
+              <button class="pill-btn" onclick="resetWordSearch()">↻ Sıfırla</button>
+            </div>
+          </div>
+          <div class="ws-board-wrap">
+            <div class="ws-board" id="wsBoard"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Bulunacak Kelimeler</h2>
+          </div>
+          <p style="font-size:13.5px; color:var(--text-secondary); margin-top:0;">
+            Kelimeler yatay, dikey veya çapraz gizlenmiş olabilir. Bulduğunuz her kelime renkli kapsülle işaretlenir.
+          </p>
+          <div class="word-chips" id="wsWordList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: CROSSWORD -->
+    <section id="view-crossword" class="view-section">
+      <div class="game-grid">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Çengel Bulmaca</h2>
+            <div class="stats-row">
+              <span class="stat-chip" id="cwTimer">⏱ 00:00</span>
+              <span class="stat-chip" id="cwScore">0 / 9 Kelime</span>
+              <button class="pill-btn" onclick="giveCwHint()">💡 Harf Ver</button>
+              <button class="pill-btn" onclick="checkCrossword()">✓ Kontrol Et</button>
+              <button class="pill-btn" onclick="resetCrossword()">↻ Temizle</button>
+            </div>
+          </div>
+
+          <div class="cw-board-wrap">
+            <div class="cw-grid" id="cwGrid"></div>
+          </div>
+
+          <!-- Mobile & Desktop Turkish Virtual Keyboard -->
+          <div class="v-keyboard" id="vKeyboard"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Sorular ve İpuçları</h2>
+          </div>
+          <div class="clue-group-title">Soldan Sağa</div>
+          <div id="cluesAcross"></div>
+          <div class="clue-group-title">Yukarıdan Aşağıya</div>
+          <div id="cluesDown"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: FAMILY BLOG -->
+    <section id="view-blog" class="view-section">
+      <div class="blog-grid">
+        <!-- Editor -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">✍️ Aile Blogu Yaz</h2>
+            <span class="stat-chip" style="color:var(--accent-green);">● Sınıf Panosu Aktif</span>
+          </div>
+
+          <div class="field-row">
+            <input type="text" id="studentName" class="apple-input" placeholder="Adın ve Soyadın (Örn: Zeynep Kaya)" />
+            <input type="text" id="studentGrade" class="apple-input" placeholder="Sınıfın (Örn: 6-B)" />
+          </div>
+
+          <select id="blogTopic" class="apple-select" style="margin-bottom: 10px;">
+            <option value="Aile Neden Önemlidir?">Konu: Aile Neden Önemlidir?</option>
+            <option value="Ailemle En Güzel Anım">Konu: Ailemle En Güzel Anım</option>
+            <option value="Ailede Sevgi ve Dayanışma">Konu: Ailede Sevgi ve Dayanışma</option>
+            <option value="Kültürümüzde Aile Bağları">Konu: Kültürümüzde Aile Bağları</option>
+          </select>
+
+          <div style="font-size:12.5px; color:var(--text-secondary); font-weight:600;">Hızlı Cümle Başlangıçları (Tıkla Ekle):</div>
+          <div class="starter-pills">
+            <button type="button" class="starter-pill" onclick="appendStarter('Benim için aile, hayatımın en güvenli limanıdır. ')">+ Güvenli liman</button>
+            <button type="button" class="starter-pill" onclick="appendStarter('Ailemle birlikte vakit geçirmek bana her zaman mutluluk verir. ')">+ Birlikte vakit</button>
+            <button type="button" class="starter-pill" onclick="appendStarter('Zor zamanlarda birbirimize destek olmak aile bağlarımızı güçlendirir. ')">+ Dayanışma</button>
+            <button type="button" class="starter-pill" onclick="appendStarter('Büyüklerimizden öğrendiğimiz sevgi ve saygı değerleri geleceğimize ışık tutar. ')">+ Sevgi ve saygı</button>
+          </div>
+
+          <textarea id="blogText" class="apple-textarea" oninput="updateSentenceMeter()" placeholder="Ailen hakkındaki düşüncelerini 5-6 cümle halinde buraya yaz..."></textarea>
+
+          <div class="sentence-meter">
+            <div class="meter-top">
+              <span id="sentenceStatus">Cümle Sayısı: 0 / 5–6 Cümle</span>
+              <span id="sentenceHint" style="color:var(--text-secondary);">Hedef: 5–6 cümle</span>
+            </div>
+            <div class="meter-bar">
+              <div class="meter-fill" id="meterFill"></div>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="pill-btn primary" id="publishBtn" onclick="publishBlog()" style="flex:1; justify-content:center; padding:12px 18px; font-size:14.5px;">
+              🚀 Sınıf Panosunda Yayınla
+            </button>
+            <button class="pill-btn" onclick="copyBlogText()" style="padding:12px 16px;">📋 Kopyala</button>
+          </div>
+        </div>
+
+        <!-- Live Class Wall -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">📌 Sınıf Blog Panosu</h2>
+            <button class="pill-btn" onclick="loadPostsFromSheet(true)">↻ Yenile</button>
+          </div>
+          <div class="feed-list" id="blogFeed">
+            <div style="text-align:center; padding:30px; color:var(--text-secondary);">Yazılar yükleniyor...</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Interactive Onboarding Guide Modal -->
+  <div class="tour-backdrop" id="tourBackdrop">
+    <div class="tour-modal">
+      <div class="tour-emoji" id="tourEmoji">👋</div>
+      <h2 id="tourTitle" style="margin:0 0 8px; font-size:21px; letter-spacing:-0.02em;">Hoş Geldin!</h2>
+      <p id="tourBody" style="margin:0; font-size:14.5px; line-height:1.6; color:var(--text-secondary);"></p>
+      <div class="tour-dots" id="tourDots"></div>
+      <div style="display:flex; gap:10px; justify-content:center;">
+        <button class="pill-btn" onclick="closeTour()">Kapat</button>
+        <button class="pill-btn primary" id="tourNextBtn" onclick="nextTourStep()">İleri →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwSrPXG9ZnFit7yWBXT1uOP4P9BevYK2yJZtWgxkvsq8lN5dGh2RvlYUsrr40xubeGxHA/exec";
+
+    /* =========================================================
+       WEB AUDIO API — APPLE TARZI YUMUŞAK SES EFEKTLERİ
+       ========================================================= */
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playSound(type) {
+      if (!soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      if (type === "tap") {
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(620, now);
+        osc.frequency.exponentialRampToValueAtTime(320, now + 0.045);
+        gain.gain.setValueAtTime(0.06, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+        osc.start(now);
+        osc.stop(now + 0.055);
+      } else if (type === "select") {
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(480, now);
+        osc.frequency.exponentialRampToValueAtTime(720, now + 0.06);
+        gain.gain.setValueAtTime(0.05, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
+        osc.start(now);
+        osc.stop(now + 0.07);
+      } else if (type === "success") {
+        [523.25, 659.25, 783.99].forEach((freq, idx) => {
+          const o = ctx.createOscillator();
+          const g = ctx.createGain();
+          o.type = "sine";
+          o.frequency.setValueAtTime(freq, now + idx * 0.08);
+          g.gain.setValueAtTime(0.08, now + idx * 0.08);
+          g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.28);
+          o.connect(g);
+          g.connect(ctx.destination);
+          o.start(now + idx * 0.08);
+          o.stop(now + idx * 0.08 + 0.3);
+        });
+      } else if (type === "win") {
+        [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+          const o = ctx.createOscillator();
+          const g = ctx.createGain();
+          o.type = "triangle";
+          o.frequency.setValueAtTime(freq, now + idx * 0.11);
+          g.gain.setValueAtTime(0.1, now + idx * 0.11);
+          g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.11 + 0.42);
+          o.connect(g);
+          g.connect(ctx.destination);
+          o.start(now + idx * 0.11);
+          o.stop(now + idx * 0.11 + 0.45);
+        });
+      } else if (type === "error") {
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(190, now);
+        osc.frequency.linearRampToValueAtTime(140, now + 0.16);
+        gain.gain.setValueAtTime(0.05, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+        osc.start(now);
+        osc.stop(now + 0.19);
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const btn = document.getElementById("soundToggleBtn");
+      btn.textContent = soundEnabled ? "🔊 Ses Açık" : "🔇 Sessiz";
+      if (soundEnabled) playSound("tap");
+      showToast(soundEnabled ? "Ses efektleri açıldı" : "Ses efektleri kapatıldı");
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    /* =========================================================
+       NAVIGATION & BANNER UPDATES
+       ========================================================= */
+    const TAB_INFO = {
+      wordsearch: {
+        badge: "1. Bölüm • Kelime Avı",
+        desc: "Tablodaki 9 gizli aile kavramını bulmak için ilk harften son harfe doğru parmağınızla veya fareyle sürükleyin."
+      },
+      crossword: {
+        badge: "2. Bölüm • Çengel Bulmaca",
+        desc: "Soldan sağa ve yukarıdan aşağıya soruları okuyun; kutucuğa tıklayıp klavye veya alttaki Türkçe tuşlarla doldurun."
+      },
+      blog: {
+        badge: "3. Bölüm • Aile Blogu",
+        desc: "Aile hakkındaki düşüncelerinizi 5–6 cümleyle yazıp yayınlayın; yazınız doğrudan sınıf panosuna eklensin."
+      }
+    };
+
+    function switchTab(tab) {
+      playSound("tap");
+      document.querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      document.querySelectorAll(".view-section").forEach(s => s.classList.remove("active"));
+      document.getElementById("view-" + tab).classList.add("active");
+      document.getElementById("bannerBadge").textContent = TAB_INFO[tab].badge;
+      document.getElementById("bannerDesc").textContent = TAB_INFO[tab].desc;
+      if (tab === "blog") loadPostsFromSheet(false);
+    }
+
+    /* =========================================================
+       INTERACTIVE ONBOARDING GUIDE (REHBER)
+       ========================================================= */
+    const TOUR_STEPS = [
+      {
+        emoji: "🏡",
+        title: "Aile ve Kültür Atölyesine Hoş Geldin!",
+        body: "Bu uygulamada hem eğlenceli iki bulmaca çözebilir hem de aile hakkındaki düşüncelerini 5–6 cümlelik bir blog yazısıyla sınıf panosunda paylaşabilirsin."
+      },
+      {
+        emoji: "🔍",
+        title: "1. Kelime Avı Nasıl Oynanır?",
+        body: "12×12 harf tablosunda gizlenen DAYANIŞMA, TÖRE, SOYAĞACI gibi 9 kelimeyi bul. İlk harfe basılı tutup son harfe kadar sürüklemen yeterli!"
+      },
+      {
+        emoji: "🧩",
+        title: "2. Çengel Bulmaca",
+        body: "Sorulara tıklayarak ilgili satır veya sütunu seçebilirsin. Telefondan giriyorsan ekranın altındaki Türkçe sanal klavyeyi rahatça kullanabilirsin."
+      },
+      {
+        emoji: "✍️",
+        title: "3. Aile Blogunu Yayınla",
+        body: "Aile Blogu sekmesinde adını yaz, 5–6 cümlelik metnini oluştur ve 'Sınıf Panosunda Yayınla' butonuna bas. Yazın anında sınıf panosuna düşer!"
+      }
+    ];
+    let tourIndex = 0;
+
+    function openTour() {
+      playSound("tap");
+      tourIndex = 0;
+      renderTourStep();
+      document.getElementById("tourBackdrop").classList.add("open");
+    }
+
+    function closeTour() {
+      playSound("tap");
+      document.getElementById("tourBackdrop").classList.remove("open");
+      localStorage.setItem("aile_atolye_tour_seen", "1");
+    }
+
+    function nextTourStep() {
+      playSound("tap");
+      if (tourIndex < TOUR_STEPS.length - 1) {
+        tourIndex++;
+        renderTourStep();
+      } else {
+        closeTour();
+      }
+    }
+
+    function renderTourStep() {
+      const step = TOUR_STEPS[tourIndex];
+      document.getElementById("tourEmoji").textContent = step.emoji;
+      document.getElementById("tourTitle").textContent = step.title;
+      document.getElementById("tourBody").textContent = step.body;
+      document.getElementById("tourNextBtn").textContent =
+        tourIndex === TOUR_STEPS.length - 1 ? "Başlayalım! 🚀" : "İleri →";
+
+      const dots = document.getElementById("tourDots");
+      dots.innerHTML = TOUR_STEPS.map((_, i) =>
+        `<span class="tour-dot ${i === tourIndex ? "active" : ""}"></span>`
+      ).join("");
+    }
+
+    /* =========================================================
+       GAME 1: KELİME AVI (ORİJİNAL 12x12 PDF MATRİSİ)
+       ========================================================= */
+    const WS_GRID = [
+      ["Q","Y","Q","K","A","Ş","U","K","T","X","F","İ"],
+      ["U","K","N","G","B","T","S","F","G","V","G","A"],
+      ["D","E","Y","O","E","O","E","U","L","U","J","G"],
+      ["G","A","C","S","Y","P","T","İ","J","J","G","B"],
+      ["N","H","Y","S","E","İ","W","E","W","N","D","I"],
+      ["U","G","R","A","O","R","K","P","K","L","C","A"],
+      ["T","K","Y","U","N","D","Ö","Ü","N","A","Y","U"],
+      ["A","N","B","U","K","I","L","T","Ğ","H","L","V"],
+      ["H","T","D","E","D","T","Ş","A","İ","U","F","E"],
+      ["T","K","İ","D","Ü","H","Y","M","Ğ","F","E","R"],
+      ["J","N","D","R","U","O","Q","O","A","L","J","Ö"],
+      ["Q","K","K","W","S","H","C","K","X","B","S","G"]
+    ];
+
+    const WS_WORDS = [
+      { word: "DAYANIŞMA", color: "#dbeafe", text: "#1e40af" },
+      { word: "GEN",       color: "#dcfce7", text: "#166534" },
+      { word: "GÖREV",     color: "#fef3c7", text: "#92400e" },
+      { word: "OĞUL",      color: "#f3e8ff", text: "#6b21a8" },
+      { word: "HATUN",     color: "#ffe4e6", text: "#9f1239" },
+      { word: "KUŞAK",     color: "#ffedd5", text: "#9a3412" },
+      { word: "SOYAĞACI",  color: "#ccfbf1", text: "#115e59" },
+      { word: "KÜLTÜR",    color: "#e0e7ff", text: "#3730a3" },
+      { word: "TÖRE",      color: "#fce7f3", text: "#9d174d" }
+    ];
+
+    let wsFound = new Map();
+    let wsSelecting = false;
+    let wsStart = null;
+    let wsCurrentPath = [];
+    let wsSeconds = 0;
+    let wsInterval = null;
+
+    function initWordSearch() {
+      const board = document.getElementById("wsBoard");
+      board.innerHTML = "";
+      for (let r = 0; r < 12; r++) {
+        for (let c = 0; c < 12; c++) {
+          const cell = document.createElement("div");
+          cell.className = "ws-cell";
+          cell.textContent = WS_GRID[r][c];
+          cell.dataset.r = r;
+          cell.dataset.c = c;
+          board.appendChild(cell);
+        }
+      }
+
+      board.onpointerdown = (e) => {
+        const cell = e.target.closest(".ws-cell");
+        if (!cell) return;
+        wsSelecting = true;
+        wsStart = { r: +cell.dataset.r, c: +cell.dataset.c };
+        wsCurrentPath = [wsStart];
+        playSound("select");
+        renderWsSelection();
+      };
+
+      board.onpointermove = (e) => {
+        if (!wsSelecting || !wsStart) return;
+        const el = document.elementFromPoint(e.clientX, e.clientY);
+        const cell = el && el.closest(".ws-cell");
+        if (!cell) return;
+        const end = { r: +cell.dataset.r, c: +cell.dataset.c };
+        const path = computeLinePath(wsStart, end);
+        if (path.length && (path.length !== wsCurrentPath.length || path[path.length-1].r !== wsCurrentPath[wsCurrentPath.length-1].r || path[path.length-1].c !== wsCurrentPath[wsCurrentPath.length-1].c)) {
+          wsCurrentPath = path;
+          playSound("tap");
+          renderWsSelection();
+        }
+      };
+
+      window.addEventListener("pointerup", () => {
+        if (!wsSelecting) return;
+        wsSelecting = false;
+        checkWsSelection();
+        wsCurrentPath = [];
+        renderWsSelection();
+      });
+
+      renderWsWordList();
+      startWsTimer();
+    }
+
+    function computeLinePath(a, b) {
+      const dr = b.r - a.r;
+      const dc = b.c - a.c;
+      const steps = Math.max(Math.abs(dr), Math.abs(dc));
+      if (steps === 0) return [a];
+      if (dr !== 0 && dc !== 0 && Math.abs(dr) !== Math.abs(dc)) return wsCurrentPath;
+      const stepR = dr === 0 ? 0 : dr / Math.abs(dr);
+      const stepC = dc === 0 ? 0 : dc / Math.abs(dc);
+      const pts = [];
+      for (let i = 0; i <= steps; i++) {
+        pts.push({ r: a.r + i * stepR, c: a.c + i * stepC });
+      }
+      return pts;
+    }
+
+    function renderWsSelection() {
+      const selSet = new Set(wsCurrentPath.map(p => `${p.r},${p.c}`));
+      document.querySelectorAll(".ws-cell").forEach(cell => {
+        const key = `${cell.dataset.r},${cell.dataset.c}`;
+        cell.classList.toggle("selecting", selSet.has(key));
+      });
+    }
+
+    function checkWsSelection() {
+      if (wsCurrentPath.length < 2) return;
+      const str = wsCurrentPath.map(p => WS_GRID[p.r][p.c]).join("");
+      const rev = [...str].reverse().join("");
+      const match = WS_WORDS.find(w => !wsFound.has(w.word) && (w.word === str || w.word === rev));
+      if (match) {
+        wsFound.set(match.word, wsCurrentPath.map(p => `${p.r},${p.c}`));
+        applyWsFoundColors();
+        renderWsWordList();
+        document.getElementById("wsScore").textContent = `${wsFound.size} / 9 Kelime`;
+        if (wsFound.size === WS_WORDS.length) {
+          playSound("win");
+          showToast("🎉 Tebrikler! Kelime Avı bulmacasını tamamladın!");
+        } else {
+          playSound("success");
+          showToast(`✨ "${match.word}" bulundu!`);
+        }
+      }
+    }
+
+    function applyWsFoundColors() {
+      document.querySelectorAll(".ws-cell").forEach(cell => {
+        const key = `${cell.dataset.r},${cell.dataset.c}`;
+        let styled = false;
+        for (const w of WS_WORDS) {
+          const coords = wsFound.get(w.word);
+          if (coords && coords.includes(key)) {
+            cell.style.background = w.color;
+            cell.style.color = w.text;
+            styled = true;
+          }
+        }
+        if (!styled) {
+          cell.style.background = "";
+          cell.style.color = "";
+        }
+      });
+    }
+
+    function renderWsWordList() {
+      const wrap = document.getElementById("wsWordList");
+      wrap.innerHTML = WS_WORDS.map(w => {
+        const isFound = wsFound.has(w.word);
+        const style = isFound ? `background:${w.color}; color:${w.text};` : "";
+        return `<div class="word-chip ${isFound ? "found" : ""}" style="${style}">${isFound ? "✓" : "•"} ${w.word}</div>`;
+      }).join("");
+    }
+
+    function giveWsHint() {
+      const remaining = WS_WORDS.find(w => !wsFound.has(w.word));
+      if (!remaining) return;
+      const dirs = [[-1,0],[1,0],[0,-1],[0,1],[-1,-1],[-1,1],[1,-1],[1,1]];
+      for (let r = 0; r < 12; r++) {
+        for (let c = 0; c < 12; c++) {
+          if (WS_GRID[r][c] !== remaining.word[0]) continue;
+          for (const [dr, dc] of dirs) {
+            let ok = true;
+            for (let k = 0; k < remaining.word.length; k++) {
+              const nr = r + dr * k, nc = c + dc * k;
+              if (nr < 0 || nr >= 12 || nc < 0 || nc >= 12 || WS_GRID[nr][nc] !== remaining.word[k]) {
+                ok = false; break;
+              }
+            }
+            if (ok) {
+              const target = document.querySelector(`.ws-cell[data-r="${r}"][data-c="${c}"]`);
+              if (target) {
+                target.classList.remove("hint-flash");
+                void target.offsetWidth;
+                target.classList.add("hint-flash");
+                playSound("select");
+                showToast(`💡 İpucu: "${remaining.word}" kelimesinin ilk harfi parladı!`);
+              }
+              return;
+            }
+          }
+        }
+      }
+    }
+
+    function resetWordSearch() {
+      playSound("tap");
+      wsFound.clear();
+      wsSeconds = 0;
+      applyWsFoundColors();
+      renderWsWordList();
+      document.getElementById("wsScore").textContent = "0 / 9 Kelime";
+    }
+
+    function startWsTimer() {
+      clearInterval(wsInterval);
+      wsInterval = setInterval(() => {
+        if (!document.getElementById("view-wordsearch").classList.contains("active")) return;
+        wsSeconds++;
+        const m = String(Math.floor(wsSeconds / 60)).padStart(2, "0");
+        const s = String(wsSeconds % 60).padStart(2, "0");
+        document.getElementById("wsTimer").textContent = `⏱ ${m}:${s}`;
+      }, 1000);
+    }
+
+    /* =========================================================
+       GAME 2: ÇENGEL BULMACA (ORİJİNAL 9 KELİME ŞABLONU)
+       ========================================================= */
+    const CW_WORDS = [
+      { id: 1, dir: "across", r: 0, c: 0, answer: "ÇEKİRDEK AİLE", clue: "1. Anne, baba ve çocuklardan oluşan günümüzün yaygın aile modeli" },
+      { id: 3, dir: "across", r: 2, c: 6, answer: "URUG",          clue: "3. Eski Türklerde ailelerin birleşmesiyle oluşan toplumsal yapı" },
+      { id: 5, dir: "across", r: 4, c: 3, answer: "EBEVEYN",       clue: "5. Bir kişinin anne babasını ifade eden kavram" },
+      { id: 7, dir: "across", r: 6, c: 2, answer: "SOY",           clue: "7. Ailede akrabalık bağının temelini oluşturan kavram" },
+      { id: 9, dir: "across", r: 9, c: 4, answer: "MUTLULUK",      clue: "9. Aile üyeleri arasında sevgi, saygı ve dayanışmayı sağlayan temel değer" },
+      { id: 2, dir: "down",   r: 0, c: 7, answer: "KARDEŞLİK",     clue: "2. Aynı anne ve babadan dünyaya gelen kişiler arasındaki akrabalık bağı" },
+      { id: 4, dir: "down",   r: 2, c: 9, answer: "GENİŞ AİLE",    clue: "4. Birden fazla kuşağın aynı evde veya yakın çevrede yaşadığı aile tipi" },
+      { id: 6, dir: "down",   r: 4, c: 4, answer: "BOY",           clue: "6. Eski Türklerde geniş ailelerin birleşmesiyle meydana gelen topluluk" },
+      { id: 8, dir: "down",   r: 6, c: 3, answer: "OGUŞ",          clue: "8. Eski Türklerde aileyi ifade eden ve en küçük toplumsal birim olarak kabul edilen kavram" }
+    ];
+
+    const CW_ROWS = 11, CW_COLS = 13;
+    let cwMap = {};
+    let cwUser = {};
+    let cwSelected = { r: 0, c: 0 };
+    let cwDir = "across";
+    let cwSeconds = 0;
+    let cwInterval = null;
+
+    function initCrossword() {
+      cwMap = {};
+      CW_WORDS.forEach(w => {
+        for (let i = 0; i < w.answer.length; i++) {
+          const r = w.dir === "across" ? w.r : w.r + i;
+          const c = w.dir === "across" ? w.c + i : w.c;
+          const key = `${r},${c}`;
+          const ch = w.answer[i];
+          if (!cwMap[key]) {
+            cwMap[key] = { char: ch, isSpace: ch === " ", num: null, wordIds: [] };
+          }
+          if (i === 0) cwMap[key].num = w.id;
+          cwMap[key].wordIds.push(w.id);
+        }
+      });
+
+      renderCrosswordGrid();
+      renderClues();
+      buildVirtualKeyboard();
+      startCwTimer();
+    }
+
+    function getActiveWord() {
+      const cell = cwMap[`${cwSelected.r},${cwSelected.c}`];
+      if (!cell) return CW_WORDS[0];
+      let w = CW_WORDS.find(item => cell.wordIds.includes(item.id) && item.dir === cwDir);
+      if (!w) {
+        w = CW_WORDS.find(item => cell.wordIds.includes(item.id));
+        if (w) cwDir = w.dir;
+      }
+      return w || CW_WORDS[0];
+    }
+
+    function renderCrosswordGrid() {
+      const grid = document.getElementById("cwGrid");
+      grid.innerHTML = "";
+      const activeWord = getActiveWord();
+      const activeCells = new Set();
+      if (activeWord) {
+        for (let i = 0; i < activeWord.answer.length; i++) {
+          const r = activeWord.dir === "across" ? activeWord.r : activeWord.r + i;
+          const c = activeWord.dir === "across" ? activeWord.c + i : activeWord.c;
+          activeCells.add(`${r},${c}`);
+        }
+      }
+
+      for (let r = 0; r < CW_ROWS; r++) {
+        for (let c = 0; c < CW_COLS; c++) {
+          const key = `${r},${c}`;
+          const info = cwMap[key];
+          const div = document.createElement("div");
+
+          if (!info) {
+            div.className = "cw-cell black";
+          } else if (info.isSpace) {
+            div.className = "cw-cell space";
+            div.title = "Kelime arası boşluk";
+          } else {
+            div.className = "cw-cell active-cell";
+            if (activeCells.has(key)) div.classList.add("in-word");
+            if (cwSelected.r === r && cwSelected.c === c) div.classList.add("selected");
+            if (info.num) {
+              const numSpan = document.createElement("span");
+              numSpan.className = "cw-num";
+              numSpan.textContent = info.num;
+              div.appendChild(numSpan);
+            }
+            const valSpan = document.createElement("span");
+            valSpan.textContent = cwUser[key] || "";
+            div.appendChild(valSpan);
+
+            div.onclick = () => {
+              playSound("tap");
+              if (cwSelected.r === r && cwSelected.c === c) {
+                cwDir = cwDir === "across" ? "down" : "across";
+              } else {
+                cwSelected = { r, c };
+              }
+              renderCrosswordGrid();
+              highlightActiveClue();
+            };
+          }
+          grid.appendChild(div);
+        }
+      }
+      updateCwScore();
+    }
+
+    function renderClues() {
+      const across = document.getElementById("cluesAcross");
+      const down = document.getElementById("cluesDown");
+      across.innerHTML = "";
+      down.innerHTML = "";
+
+      CW_WORDS.forEach(w => {
+        const item = document.createElement("div");
+        item.className = "clue-item";
+        item.id = `clue-${w.id}`;
+        item.textContent = w.clue;
+        item.onclick = () => {
+          playSound("tap");
+          cwSelected = { r: w.r, c: w.c };
+          cwDir = w.dir;
+          renderCrosswordGrid();
+          highlightActiveClue();
+        };
+        (w.dir === "across" ? across : down).appendChild(item);
+      });
+      highlightActiveClue();
+    }
+
+    function highlightActiveClue() {
+      const aw = getActiveWord();
+      document.querySelectorAll(".clue-item").forEach(el => el.classList.remove("active"));
+      if (aw) {
+        const el = document.getElementById(`clue-${aw.id}`);
+        if (el) el.classList.add("active");
+      }
+    }
+
+    function inputCwChar(ch) {
+      const key = `${cwSelected.r},${cwSelected.c}`;
+      const info = cwMap[key];
+      if (!info || info.isSpace) return;
+      playSound("tap");
+      cwUser[key] = ch.toLocaleUpperCase("tr-TR");
+      moveCwCursor(1);
+      renderCrosswordGrid();
+    }
+
+    function backspaceCw() {
+      const key = `${cwSelected.r},${cwSelected.c}`;
+      playSound("tap");
+      if (cwUser[key]) {
+        delete cwUser[key];
+      } else {
+        moveCwCursor(-1);
+        delete cwUser[`${cwSelected.r},${cwSelected.c}`];
+      }
+      renderCrosswordGrid();
+    }
+
+    function moveCwCursor(step) {
+      let nr = cwSelected.r + (cwDir === "down" ? step : 0);
+      let nc = cwSelected.c + (cwDir === "across" ? step : 0);
+      const next = cwMap[`${nr},${nc}`];
+      if (next && next.isSpace) {
+        nr += (cwDir === "down" ? step : 0);
+        nc += (cwDir === "across" ? step : 0);
+      }
+      if (cwMap[`${nr},${nc}`] && !cwMap[`${nr},${nc}`].isSpace) {
+        cwSelected = { r: nr, c: nc };
+      }
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (!document.getElementById("view-crossword").classList.contains("active")) return;
+      if (document.activeElement && ["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
+
+      if (e.key === "Backspace") {
+        e.preventDefault();
+        backspaceCw();
+      } else if (e.key === "ArrowRight") { cwDir = "across"; moveCwCursor(1); renderCrosswordGrid(); }
+      else if (e.key === "ArrowLeft")  { cwDir = "across"; moveCwCursor(-1); renderCrosswordGrid(); }
+      else if (e.key === "ArrowDown")  { cwDir = "down"; moveCwCursor(1); renderCrosswordGrid(); }
+      else if (e.key === "ArrowUp")    { cwDir = "down"; moveCwCursor(-1); renderCrosswordGrid(); }
+      else if (/^[a-zA-ZçğıöşüÇĞİÖŞÜ]$/.test(e.key)) {
+        inputCwChar(e.key);
+      }
+    });
+
+    function buildVirtualKeyboard() {
+      const rows = [
+        ["E","R","T","Y","U","I","O","P","Ğ","Ü"],
+        ["A","S","D","F","G","H","J","K","L","Ş","İ"],
+        ["Z","C","V","B","N","M","Ö","Ç","⌫"]
+      ];
+      const vk = document.getElementById("vKeyboard");
+      vk.innerHTML = rows.map(row => `
+        <div class="vk-row">
+          ${row.map(k => k === "⌫"
+            ? `<button type="button" class="vk-key wide" onclick="backspaceCw()">⌫</button>`
+            : `<button type="button" class="vk-key" onclick="inputCwChar('${k}')">${k}</button>`
+          ).join("")}
+        </div>
+      `).join("");
+    }
+
+    function giveCwHint() {
+      const key = `${cwSelected.r},${cwSelected.c}`;
+      const info = cwMap[key];
+      if (!info || info.isSpace) return;
+      cwUser[key] = info.char;
+      playSound("success");
+      moveCwCursor(1);
+      renderCrosswordGrid();
+      showToast("💡 Seçili kutunun harfi yerleştirildi!");
+    }
+
+    function checkCrossword() {
+      let allCorrect = true;
+      document.querySelectorAll(".cw-cell.active-cell").forEach(cell => {
+        cell.classList.remove("correct", "wrong");
+      });
+
+      const cells = Array.from(document.getElementById("cwGrid").children);
+      let i = 0;
+      for (let r = 0; r < CW_ROWS; r++) {
+        for (let c = 0; c < CW_COLS; c++) {
+          const div = cells[i++];
+          const info = cwMap[`${r},${c}`];
+          if (!info || info.isSpace) continue;
+          const u = cwUser[`${r},${c}`];
+          if (!u) {
+            allCorrect = false;
+          } else if (u === info.char) {
+            div.classList.add("correct");
+          } else {
+            div.classList.add("wrong");
+            allCorrect = false;
+          }
+        }
+      }
+      if (allCorrect) {
+        playSound("win");
+        showToast("🎉 Harika! Çengel Bulmaca tamamen doğru!");
+      } else {
+        playSound("select");
+        showToast("Yeşil kutular doğru, kırmızı kutuları gözden geçir!");
+      }
+    }
+
+    function updateCwScore() {
+      let solvedCount = 0;
+      CW_WORDS.forEach(w => {
+        let ok = true;
+        for (let i = 0; i < w.answer.length; i++) {
+          if (w.answer[i] === " ") continue;
+          const r = w.dir === "across" ? w.r : w.r + i;
+          const c = w.dir === "across" ? w.c + i : w.c;
+          if (cwUser[`${r},${c}`] !== w.answer[i]) ok = false;
+        }
+        const el = document.getElementById(`clue-${w.id}`);
+        if (el) el.classList.toggle("solved", ok);
+        if (ok) solvedCount++;
+      });
+      document.getElementById("cwScore").textContent = `${solvedCount} / 9 Kelime`;
+    }
+
+    function resetCrossword() {
+      playSound("tap");
+      cwUser = {};
+      cwSeconds = 0;
+      renderCrosswordGrid();
+    }
+
+    function startCwTimer() {
+      clearInterval(cwInterval);
+      cwInterval = setInterval(() => {
+        if (!document.getElementById("view-crossword").classList.contains("active")) return;
+        cwSeconds++;
+        const m = String(Math.floor(cwSeconds / 60)).padStart(2, "0");
+        const s = String(cwSeconds % 60).padStart(2, "0");
+        document.getElementById("cwTimer").textContent = `⏱ ${m}:${s}`;
+      }, 1000);
+    }
+
+    /* =========================================================
+       GAME 3: AİLE BLOGU & GOOGLE SHEETS ENTEGRASYONU
+       ========================================================= */
+    function countSentences(text) {
+      const cleaned = text.trim();
+      if (!cleaned) return 0;
+      const matches = cleaned.split(/[.!?]+/).map(s => s.trim()).filter(s => s.length > 2);
+      return matches.length;
+    }
+
+    function appendStarter(sentence) {
+      playSound("tap");
+      const ta = document.getElementById("blogText");
+      ta.value = (ta.value ? ta.value.trim() + " " : "") + sentence;
+      ta.focus();
+      updateSentenceMeter();
+    }
+
+    function updateSentenceMeter() {
+      const text = document.getElementById("blogText").value;
+      const count = countSentences(text);
+      const fill = document.getElementById("meterFill");
+      const status = document.getElementById("sentenceStatus");
+      const hint = document.getElementById("sentenceHint");
+
+      status.textContent = `Cümle Sayısı: ${count} / 5–6 Cümle`;
+      const pct = Math.min(100, (count / 6) * 100);
+      fill.style.width = pct + "%";
+
+      if (count >= 5 && count <= 6) {
+        fill.classList.add("ideal");
+        hint.textContent = "✓ İdeal uzunlukta!";
+        hint.style.color = "var(--accent-green)";
+      } else if (count > 6) {
+        fill.classList.remove("ideal");
+        hint.textContent = "Biraz kısaltabilirsin (5–6 cümle önerilir)";
+        hint.style.color = "var(--accent-orange)";
+      } else {
+        fill.classList.remove("ideal");
+        hint.textContent = `${Math.max(0, 5 - count)} cümle daha ekle`;
+        hint.style.color = "var(--text-secondary)";
+      }
+    }
+
+    async function publishBlog() {
+      const name = document.getElementById("studentName").value.trim();
+      const grade = document.getElementById("studentGrade").value.trim();
+      const topic = document.getElementById("blogTopic").value;
+      const text = document.getElementById("blogText").value.trim();
+      const count = countSentences(text);
+
+      if (!name) {
+        playSound("error");
+        showToast("Lütfen adını ve soyadını yaz!");
+        return;
+      }
+      if (count < 4) {
+        playSound("error");
+        showToast("Lütfen en az 5 cümlelik bir aile yazısı yaz!");
+        return;
+      }
+
+      const btn = document.getElementById("publishBtn");
+      btn.disabled = true;
+      btn.textContent = "⏳ Gönderiliyor...";
+
+      const payload = { name, grade: grade || "Öğrenci", topic, text };
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        const localPosts = JSON.parse(localStorage.getItem("aile_blog_posts") || "[]");
+        localPosts.unshift({ ...payload, date: new Date().toLocaleDateString("tr-TR") });
+        localStorage.setItem("aile_blog_posts", JSON.stringify(localPosts));
+
+        playSound("win");
+        showToast("🎉 Harika! Yazın Sınıf Panosuna eklendi!");
+        document.getElementById("blogText").value = "";
+        updateSentenceMeter();
+        setTimeout(() => loadPostsFromSheet(false), 900);
+      } catch (err) {
+        playSound("error");
+        showToast("Bağlantı hatası oluştu, yazı tarayıcıya yedeklendi.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "🚀 Sınıf Panosunda Yayınla";
+      }
+    }
+
+    async function loadPostsFromSheet(manual) {
+      if (manual) playSound("tap");
+      try {
+        const res = await fetch(SCRIPT_URL);
+        const posts = await res.json();
+        if (Array.isArray(posts) && posts.length > 0) {
+          renderFeed(posts);
+          if (manual) showToast("Sınıf panosu güncellendi!");
+          return;
+        }
+      } catch (e) {}
+
+      const localPosts = JSON.parse(localStorage.getItem("aile_blog_posts") || "[]");
+      if (localPosts.length > 0) {
+        renderFeed(localPosts);
+      } else {
+        renderFeed([
+          {
+            name: "Örnek Öğrenci • Elif Yılmaz",
+            grade: "6-A",
+            topic: "Aile Neden Önemlidir?",
+            text: "Aile, insanın dünyaya gözlerini açtığı ilk ve en sıcak yuvadır. Sevgi, saygı ve güven duygularını ilk olarak ailemizden öğreniriz. Zor bir gün geçirdiğimizde bizi anlayan ve destekleyen en yakın dostlarımız aile üyelerimizdir. Birlikte yenilen akşam yemekleri ve paylaşılan hatıralar bağlarımızı daha da güçlendirir. Bu yüzden aile, toplumun en değerli temel taşıdır.",
+            date: "Örnek Yazı"
+          }
+        ]);
+      }
+    }
+
+    function renderFeed(posts) {
+      const feed = document.getElementById("blogFeed");
+      feed.innerHTML = posts.map((p, idx) => `
+        <article class="post-card">
+          <div class="post-meta">
+            <span class="post-author">👤 ${escapeHtml(p.name)} ${p.grade ? `(${escapeHtml(p.grade)})` : ""}</span>
+            <span class="post-topic">${escapeHtml(p.topic || "Aile Blogu")}</span>
+          </div>
+          <p class="post-body">${escapeHtml(p.text)}</p>
+          <div class="post-foot">
+            <span>${escapeHtml(String(p.date || ""))}</span>
+            <button class="like-btn" onclick="likePost(this)">❤️ Beğen (<span>${(idx % 4) + 1}</span>)</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function likePost(btn) {
+      playSound("select");
+      const span = btn.querySelector("span");
+      span.textContent = Number(span.textContent) + 1;
+    }
+
+    function copyBlogText() {
+      const text = document.getElementById("blogText").value.trim();
+      if (!text) return;
+      navigator.clipboard.writeText(text);
+      playSound("tap");
+      showToast("📋 Yazın panoya kopyalandı!");
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    /* =========================================================
+       INIT ON LOAD
+       ========================================================= */
+    document.addEventListener("DOMContentLoaded", () => {
+      initWordSearch();
+      initCrossword();
+      loadPostsFromSheet(false);
+      if (!localStorage.getItem("aile_atolye_tour_seen")) {
+        setTimeout(openTour, 450);
+      }
+    });
+  </script>
+</body>
+</html>
