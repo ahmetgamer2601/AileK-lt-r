@@ -3,19 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Aile ve Kültür Atölyesi — Etkileşimli Bulmaca & Sınıf Blogu</title>
+  <title>Aile ve Kültür Atölyesi — Bulmaca Sitesi</title>
   <style>
     :root {
       --bg-base: #f5f5f7;
-      --bg-elevated: rgba(255, 255, 255, 0.86);
+      --bg-elevated: rgba(255, 255, 255, 0.88);
       --bg-card: #ffffff;
       --text-primary: #1d1d1f;
       --text-secondary: #6e6e73;
       --text-tertiary: #86868b;
       --accent-blue: #0071e3;
-      --accent-blue-hover: #0077ed;
-      --accent-green: #34c759;
-      --accent-orange: #ff9500;
+      --accent-red: #ff3b30;
       --border-light: rgba(0, 0, 0, 0.08);
       --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.04);
       --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.07);
@@ -38,7 +36,6 @@
       width: 100%;
       max-width: 100vw;
       overflow-x: hidden;
-      -webkit-text-size-adjust: 100%;
       background:
         radial-gradient(circle at 12% 10%, rgba(0, 113, 227, 0.08), transparent 36%),
         radial-gradient(circle at 88% 18%, rgba(175, 82, 222, 0.07), transparent 34%),
@@ -47,14 +44,13 @@
       min-height: 100dvh;
     }
 
-    /* Glass Header */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 40;
       backdrop-filter: saturate(180%) blur(20px);
       -webkit-backdrop-filter: saturate(180%) blur(20px);
-      background: rgba(245, 245, 247, 0.85);
+      background: rgba(245, 245, 247, 0.86);
       border-bottom: 1px solid var(--border-light);
       padding-top: env(safe-area-inset-top);
     }
@@ -102,7 +98,6 @@
       margin: 1px 0 0;
     }
 
-    /* Apple Segmented Control */
     .segmented {
       display: flex;
       background: rgba(118, 118, 128, 0.12);
@@ -155,6 +150,7 @@
       transition: transform 0.18s var(--spring), background 0.18s;
       box-shadow: var(--shadow-sm);
       white-space: nowrap;
+      text-decoration: none;
     }
 
     .pill-btn:active {
@@ -167,27 +163,19 @@
       border-color: transparent;
     }
 
-    /* Mobile Header Responsive Fix */
-    @media (max-width: 768px) {
-      .topbar-inner {
-        padding: 10px 12px;
-        gap: 8px;
-      }
-      .segmented {
-        order: 3;
-        width: 100%;
-      }
-      .seg-btn {
-        flex: 1;
-        padding: 8px 6px;
-        font-size: 12.5px;
-      }
-      .brand-sub {
-        display: none;
-      }
+    .pill-btn.danger {
+      background: rgba(255, 59, 48, 0.1);
+      color: var(--accent-red);
+      border-color: rgba(255, 59, 48, 0.22);
     }
 
-    /* Main Container */
+    @media (max-width: 768px) {
+      .topbar-inner { padding: 10px 12px; gap: 8px; }
+      .segmented { order: 3; width: 100%; }
+      .seg-btn { flex: 1; padding: 8px 6px; font-size: 12px; }
+      .brand-sub { display: none; }
+    }
+
     .container {
       width: 100%;
       max-width: 1120px;
@@ -195,7 +183,6 @@
       padding: 14px 12px calc(48px + env(safe-area-inset-bottom));
     }
 
-    /* Instruction Banner */
     .guide-banner {
       background: var(--bg-elevated);
       backdrop-filter: blur(16px);
@@ -215,7 +202,6 @@
       align-items: center;
       gap: 10px;
       font-size: 13px;
-      color: var(--text-primary);
       line-height: 1.4;
     }
 
@@ -230,19 +216,6 @@
       flex-shrink: 0;
     }
 
-    @media (max-width: 600px) {
-      .guide-banner {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-      .guide-banner-text {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 6px;
-      }
-    }
-
-    /* Views */
     .view-section {
       display: none;
       animation: fadeSlideUp 0.35s var(--spring);
@@ -257,7 +230,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Grids & Cards */
     .game-grid {
       display: grid;
       grid-template-columns: 1.35fr 0.95fr;
@@ -266,9 +238,7 @@
     }
 
     @media (max-width: 900px) {
-      .game-grid {
-        grid-template-columns: 1fr;
-      }
+      .game-grid { grid-template-columns: 1fr; }
     }
 
     .card {
@@ -314,7 +284,6 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Word Search Board — Full Responsive Fit */
     .ws-board-wrap {
       width: 100%;
       display: flex;
@@ -388,7 +357,6 @@
       opacity: 0.72;
     }
 
-    /* Crossword Board — Zero Overflow Responsive Fit */
     .cw-board-wrap {
       width: 100%;
       display: flex;
@@ -419,39 +387,13 @@
       overflow: hidden;
     }
 
-    .cw-cell.black {
-      background: transparent;
-    }
-
-    .cw-cell.space {
-      background: #d1d1d6;
-    }
-
-    .cw-cell.active-cell {
-      background: #ffffff;
-      color: var(--text-primary);
-      cursor: pointer;
-    }
-
-    .cw-cell.in-word {
-      background: #e5f1ff;
-    }
-
-    .cw-cell.selected {
-      background: var(--accent-blue);
-      color: #ffffff;
-      z-index: 2;
-    }
-
-    .cw-cell.correct {
-      background: #dcfce7;
-      color: #15803d;
-    }
-
-    .cw-cell.wrong {
-      background: #fee2e2;
-      color: #b91c1c;
-    }
+    .cw-cell.black { background: transparent; }
+    .cw-cell.space { background: #d1d1d6; }
+    .cw-cell.active-cell { background: #ffffff; color: var(--text-primary); cursor: pointer; }
+    .cw-cell.in-word { background: #e5f1ff; }
+    .cw-cell.selected { background: var(--accent-blue); color: #ffffff; z-index: 2; }
+    .cw-cell.correct { background: #dcfce7; color: #15803d; }
+    .cw-cell.wrong { background: #fee2e2; color: #b91c1c; }
 
     .cw-num {
       position: absolute;
@@ -463,7 +405,6 @@
       opacity: 0.75;
     }
 
-    /* Virtual Turkish Keyboard — Anti-Zoom & Full Width */
     .v-keyboard {
       margin-top: 12px;
       width: 100%;
@@ -497,12 +438,6 @@
       font-weight: 600;
       cursor: pointer;
       box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
-      touch-action: manipulation;
-    }
-
-    .vk-key:active {
-      background: #d1d1d6;
-      transform: scale(0.94);
     }
 
     .vk-key.wide {
@@ -542,116 +477,11 @@
       color: #166534;
     }
 
-    /* Blog Studio — 16px Font Prevent iOS/Android Auto-Zoom */
-    .blog-grid {
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 16px;
-      align-items: start;
-    }
-
-    @media (max-width: 900px) {
-      .blog-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .field-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    @media (max-width: 540px) {
-      .field-row {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .apple-input, .apple-textarea, .apple-select {
-      width: 100%;
-      border: 1.5px solid #e5e5ea;
-      background: #f9f9fb;
-      border-radius: 12px;
-      padding: 11px 13px;
-      font-size: 16px !important; /* 16px zorunlu: telefonda ekranın yakınlaşmasını tamamen önler */
-      color: var(--text-primary);
-      outline: none;
-      appearance: none;
-      -webkit-appearance: none;
-    }
-
-    .apple-input:focus, .apple-textarea:focus, .apple-select:focus {
-      border-color: var(--accent-blue);
-      background: #ffffff;
-      box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.14);
-    }
-
-    .apple-textarea {
-      min-height: 145px;
-      resize: vertical;
-      line-height: 1.55;
-    }
-
-    .starter-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin: 8px 0 10px;
-    }
-
-    .starter-pill {
-      border: 1px solid var(--border-light);
-      background: #f5f5f7;
-      border-radius: 999px;
-      padding: 6px 10px;
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--text-secondary);
-      cursor: pointer;
-    }
-
-    .sentence-meter {
-      margin: 10px 0 14px;
-      background: #f5f5f7;
-      padding: 11px 13px;
-      border-radius: 13px;
-    }
-
-    .meter-top {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12.5px;
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-
-    .meter-bar {
-      height: 7px;
-      background: #e5e5ea;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .meter-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--accent-orange);
-      border-radius: 999px;
-      transition: width 0.3s var(--spring), background 0.3s;
-    }
-
-    .meter-fill.ideal {
-      background: var(--accent-green);
-    }
-
-    /* Blog Feed */
     .feed-list {
       display: flex;
       flex-direction: column;
       gap: 10px;
-      max-height: 520px;
+      max-height: 540px;
       overflow-y: auto;
     }
 
@@ -671,11 +501,7 @@
       flex-wrap: wrap;
     }
 
-    .post-author {
-      font-weight: 700;
-      font-size: 13.5px;
-    }
-
+    .post-author { font-weight: 700; font-size: 13.5px; }
     .post-topic {
       font-size: 11px;
       font-weight: 600;
@@ -697,21 +523,11 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       font-size: 11.5px;
       color: var(--text-tertiary);
     }
 
-    .like-btn {
-      border: 1px solid var(--border-light);
-      background: #fff;
-      border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    /* Onboarding Guide Modal */
     .tour-backdrop {
       position: fixed;
       inset: 0;
@@ -724,9 +540,7 @@
       padding: 16px;
     }
 
-    .tour-backdrop.open {
-      display: flex;
-    }
+    .tour-backdrop.open { display: flex; }
 
     .tour-modal {
       background: #ffffff;
@@ -750,26 +564,6 @@
       margin: 0 auto 12px;
     }
 
-    .tour-dots {
-      display: flex;
-      justify-content: center;
-      gap: 6px;
-      margin: 14px 0 18px;
-    }
-
-    .tour-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      background: #d1d1d6;
-      transition: all 0.25s;
-    }
-
-    .tour-dot.active {
-      width: 20px;
-      background: var(--accent-blue);
-    }
-
     .toast {
       position: fixed;
       bottom: calc(18px + env(safe-area-inset-bottom));
@@ -788,31 +582,29 @@
       pointer-events: none;
     }
 
-    .toast.show {
-      transform: translateX(-50%) translateY(0);
-    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
 
-  <!-- Top Navigation -->
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <div class="brand-icon">🏡</div>
+        <div class="brand-icon">🧩</div>
         <div>
-          <h1 class="brand-title">Aile ve Kültür Atölyesi</h1>
-          <p class="brand-sub">Etkileşimli Bulmaca & Sınıf Blog Stüdyosu</p>
+          <h1 class="brand-title">Bulmaca Sitesi</h1>
+          <p class="brand-sub">Kelime Avı, Çengel Bulmaca & Mesaj Silme</p>
         </div>
       </div>
 
       <nav class="segmented" role="tablist">
         <button class="seg-btn active" data-tab="wordsearch" onclick="switchTab('wordsearch')">🔍 Kelime Avı</button>
         <button class="seg-btn" data-tab="crossword" onclick="switchTab('crossword')">🧩 Çengel</button>
-        <button class="seg-btn" data-tab="blog" onclick="switchTab('blog')">✍️ Aile Blogu</button>
+        <button class="seg-btn" data-tab="messages" onclick="switchTab('messages')">🗑️ Mesaj Sil</button>
       </nav>
 
       <div class="top-actions">
+        <a class="pill-btn" href="blog.html">✍️ Blog Sitesi</a>
         <button class="pill-btn" id="soundToggleBtn" onclick="toggleSound()">🔊 Ses</button>
         <button class="pill-btn primary" onclick="openTour()">✨ Rehber</button>
       </div>
@@ -820,16 +612,14 @@
   </header>
 
   <main class="container">
-    <!-- Step Banner -->
     <div class="guide-banner">
       <div class="guide-banner-text">
         <span class="guide-badge" id="bannerBadge">1. Bölüm • Kelime Avı</span>
-        <span id="bannerDesc">Tablodaki 9 gizli aile kavramını bulmak için ilk harften son harfe doğru parmağınızla veya fareyle sürükleyin.</span>
+        <span id="bannerDesc">Tablodaki 9 gizli aile kavramını bulmak için ilk harften son harfe doğru sürükleyin.</span>
       </div>
       <button class="pill-btn" onclick="openTour()">Nasıl Oynanır?</button>
     </div>
 
-    <!-- VIEW 1: WORD SEARCH -->
     <section id="view-wordsearch" class="view-section active">
       <div class="game-grid">
         <div class="card">
@@ -852,14 +642,13 @@
             <h2 class="card-title">Bulunacak Kelimeler</h2>
           </div>
           <p style="font-size:13px; color:var(--text-secondary); margin-top:0;">
-            Kelimeler yatay, dikey veya çapraz gizlenmiştir. Parmağınla ilk harften son harfe kaydır.
+            Kelimeler yatay, dikey veya çapraz gizlenmiştir. İlk harften son harfe sürükle.
           </p>
           <div class="word-chips" id="wsWordList"></div>
         </div>
       </div>
     </section>
 
-    <!-- VIEW 2: CROSSWORD -->
     <section id="view-crossword" class="view-section">
       <div class="game-grid">
         <div class="card">
@@ -878,7 +667,6 @@
             <div class="cw-grid" id="cwGrid"></div>
           </div>
 
-          <!-- Mobile & Desktop Turkish Virtual Keyboard -->
           <div class="v-keyboard" id="vKeyboard"></div>
         </div>
 
@@ -894,78 +682,29 @@
       </div>
     </section>
 
-    <!-- VIEW 3: FAMILY BLOG -->
-    <section id="view-blog" class="view-section">
-      <div class="blog-grid">
-        <div class="card">
-          <div class="card-header">
-            <h2 class="card-title">✍️ Aile Blogu Yaz</h2>
-            <span class="stat-chip" style="color:var(--accent-green);">● Sınıf Panosu Aktif</span>
-          </div>
-
-          <div class="field-row">
-            <input type="text" id="studentName" class="apple-input" placeholder="Adın ve Soyadın (Örn: Zeynep Kaya)" />
-            <input type="text" id="studentGrade" class="apple-input" placeholder="Sınıfın (Örn: 6-B)" />
-          </div>
-
-          <select id="blogTopic" class="apple-select" style="margin-bottom: 10px;">
-            <option value="Aile Neden Önemlidir?">Konu: Aile Neden Önemlidir?</option>
-            <option value="Ailemle En Güzel Anım">Konu: Ailemle En Güzel Anım</option>
-            <option value="Ailede Sevgi ve Dayanışma">Konu: Ailede Sevgi ve Dayanışma</option>
-            <option value="Kültürümüzde Aile Bağları">Konu: Kültürümüzde Aile Bağları</option>
-          </select>
-
-          <div style="font-size:12px; color:var(--text-secondary); font-weight:600;">Hızlı Cümle Başlangıçları (Tıkla Ekle):</div>
-          <div class="starter-pills">
-            <button type="button" class="starter-pill" onclick="appendStarter('Benim için aile, hayatımın en güvenli limanıdır. ')">+ Güvenli liman</button>
-            <button type="button" class="starter-pill" onclick="appendStarter('Ailemle birlikte vakit geçirmek bana her zaman mutluluk verir. ')">+ Birlikte vakit</button>
-            <button type="button" class="starter-pill" onclick="appendStarter('Zor zamanlarda birbirimize destek olmak aile bağlarımızı güçlendirir. ')">+ Dayanışma</button>
-            <button type="button" class="starter-pill" onclick="appendStarter('Büyüklerimizden öğrendiğimiz sevgi ve saygı değerleri geleceğimize ışık tutar. ')">+ Sevgi ve saygı</button>
-          </div>
-
-          <textarea id="blogText" class="apple-textarea" oninput="updateSentenceMeter()" placeholder="Ailen hakkındaki düşüncelerini 5-6 cümle halinde buraya yaz..."></textarea>
-
-          <div class="sentence-meter">
-            <div class="meter-top">
-              <span id="sentenceStatus">Cümle: 0 / 5–6</span>
-              <span id="sentenceHint" style="color:var(--text-secondary);">Hedef: 5–6 cümle</span>
-            </div>
-            <div class="meter-bar">
-              <div class="meter-fill" id="meterFill"></div>
-            </div>
-          </div>
-
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="pill-btn primary" id="publishBtn" onclick="publishBlog()" style="flex:1; justify-content:center; padding:12px 16px; font-size:14.5px;">
-              🚀 Sınıf Panosunda Yayınla
-            </button>
-            <button class="pill-btn" onclick="copyBlogText()" style="padding:12px 14px;">📋 Kopyala</button>
+    <section id="view-messages" class="view-section">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🗑️ Mesaj Sil</h2>
+          <div class="stats-row">
+            <button class="pill-btn" onclick="loadPostsForManagement(true)">↻ Yenile</button>
           </div>
         </div>
-
-        <div class="card">
-          <div class="card-header">
-            <h2 class="card-title">📌 Sınıf Blog Panosu</h2>
-            <button class="pill-btn" onclick="loadPostsFromSheet(true)">↻ Yenile</button>
-          </div>
-          <div class="feed-list" id="blogFeed">
-            <div style="text-align:center; padding:24px; color:var(--text-secondary);">Yazılar yükleniyor...</div>
-          </div>
-        </div>
+        <p style="font-size:13px; color:var(--text-secondary); margin-top:0;">
+          Buradan mesajları görüntüleyip silebilirsin. Yeni yazı yazmak için üstteki <strong>Blog Sitesi</strong> butonuna geç.
+        </p>
+        <div class="feed-list" id="manageBlogFeed"></div>
       </div>
     </section>
   </main>
 
-  <!-- Interactive Guide Modal -->
   <div class="tour-backdrop" id="tourBackdrop">
     <div class="tour-modal">
-      <div class="tour-emoji" id="tourEmoji">👋</div>
-      <h2 id="tourTitle" style="margin:0 0 8px; font-size:20px;">Hoş Geldin!</h2>
+      <div class="tour-emoji" id="tourEmoji">🧩</div>
+      <h2 id="tourTitle" style="margin:0 0 8px; font-size:20px;">Bulmaca Sitesi</h2>
       <p id="tourBody" style="margin:0; font-size:14px; line-height:1.55; color:var(--text-secondary);"></p>
-      <div class="tour-dots" id="tourDots"></div>
-      <div style="display:flex; gap:10px; justify-content:center;">
-        <button class="pill-btn" onclick="closeTour()">Kapat</button>
-        <button class="pill-btn primary" id="tourNextBtn" onclick="nextTourStep()">İleri →</button>
+      <div style="margin-top:18px; display:flex; gap:10px; justify-content:center;">
+        <button class="pill-btn primary" onclick="closeTour()">Tamam</button>
       </div>
     </div>
   </div>
@@ -975,19 +714,13 @@
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwSrPXG9ZnFit7yWBXT1uOP4P9BevYK2yJZtWgxkvsq8lN5dGh2RvlYUsrr40xubeGxHA/exec";
 
-    /* Çift dokunmada iOS/Android yakınlaştırmasını tamamen kilitle */
     let lastTouchEnd = 0;
     document.addEventListener("touchend", (e) => {
       const now = Date.now();
-      if (now - lastTouchEnd <= 300) {
-        e.preventDefault();
-      }
+      if (now - lastTouchEnd <= 300) e.preventDefault();
       lastTouchEnd = now;
     }, { passive: false });
 
-    /* =========================================================
-       WEB AUDIO API — SES EFEKTLERİ
-       ========================================================= */
     let soundEnabled = true;
     let audioCtx = null;
 
@@ -1004,71 +737,32 @@
       if (!soundEnabled) return;
       const ctx = getAudioCtx();
       if (!ctx) return;
-
       const now = ctx.currentTime;
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
       osc.connect(gain);
       gain.connect(ctx.destination);
 
-      if (type === "tap") {
+      if (type === "tap" || type === "select") {
         osc.type = "sine";
-        osc.frequency.setValueAtTime(620, now);
-        osc.frequency.exponentialRampToValueAtTime(320, now + 0.045);
-        gain.gain.setValueAtTime(0.06, now);
+        osc.frequency.setValueAtTime(520, now);
+        gain.gain.setValueAtTime(0.05, now);
         gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
         osc.start(now);
         osc.stop(now + 0.055);
-      } else if (type === "select") {
+      } else if (type === "success" || type === "win") {
         osc.type = "triangle";
-        osc.frequency.setValueAtTime(480, now);
-        osc.frequency.exponentialRampToValueAtTime(720, now + 0.06);
-        gain.gain.setValueAtTime(0.05, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
+        osc.frequency.setValueAtTime(660, now);
+        gain.gain.setValueAtTime(0.07, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
         osc.start(now);
-        osc.stop(now + 0.07);
-      } else if (type === "success") {
-        [523.25, 659.25, 783.99].forEach((freq, idx) => {
-          const o = ctx.createOscillator();
-          const g = ctx.createGain();
-          o.type = "sine";
-          o.frequency.setValueAtTime(freq, now + idx * 0.08);
-          g.gain.setValueAtTime(0.08, now + idx * 0.08);
-          g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.28);
-          o.connect(g);
-          g.connect(ctx.destination);
-          o.start(now + idx * 0.08);
-          o.stop(now + idx * 0.08 + 0.3);
-        });
-      } else if (type === "win") {
-        [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
-          const o = ctx.createOscillator();
-          const g = ctx.createGain();
-          o.type = "triangle";
-          o.frequency.setValueAtTime(freq, now + idx * 0.11);
-          g.gain.setValueAtTime(0.1, now + idx * 0.11);
-          g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.11 + 0.42);
-          o.connect(g);
-          g.connect(ctx.destination);
-          o.start(now + idx * 0.11);
-          o.stop(now + idx * 0.11 + 0.45);
-        });
-      } else if (type === "error") {
-        osc.type = "sawtooth";
-        osc.frequency.setValueAtTime(190, now);
-        osc.frequency.linearRampToValueAtTime(140, now + 0.16);
-        gain.gain.setValueAtTime(0.05, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
-        osc.start(now);
-        osc.stop(now + 0.19);
+        osc.stop(now + 0.24);
       }
     }
 
     function toggleSound() {
       soundEnabled = !soundEnabled;
-      const btn = document.getElementById("soundToggleBtn");
-      btn.textContent = soundEnabled ? "🔊 Ses" : "🔇 Sessiz";
-      if (soundEnabled) playSound("tap");
+      document.getElementById("soundToggleBtn").textContent = soundEnabled ? "🔊 Ses" : "🔇 Sessiz";
       showToast(soundEnabled ? "Ses efektleri açıldı" : "Ses efektleri kapatıldı");
     }
 
@@ -1080,21 +774,18 @@
       t._timer = setTimeout(() => t.classList.remove("show"), 2500);
     }
 
-    /* =========================================================
-       NAVIGATION
-       ========================================================= */
     const TAB_INFO = {
       wordsearch: {
         badge: "1. Bölüm • Kelime Avı",
-        desc: "Tablodaki 9 gizli aile kavramını bulmak için ilk harften son harfe doğru parmağınızla veya fareyle sürükleyin."
+        desc: "Tablodaki 9 gizli aile kavramını bulmak için ilk harften son harfe doğru sürükleyin."
       },
       crossword: {
         badge: "2. Bölüm • Çengel Bulmaca",
-        desc: "Soldan sağa ve yukarıdan aşağıya soruları okuyun; kutucuğa dokunup alttaki Türkçe tuşlarla doldurun."
+        desc: "Sorulara dokunarak kutucukları seçin ve alttaki Türkçe tuşlarla doldurun."
       },
-      blog: {
-        badge: "3. Bölüm • Aile Blogu",
-        desc: "Aile hakkındaki düşüncelerinizi 5–6 cümleyle yazıp yayınlayın; yazınız doğrudan sınıf panosuna eklensin."
+      messages: {
+        badge: "3. Bölüm • Mesaj Sil",
+        desc: "Mesajları buradan görüntüleyip silebilirsiniz."
       }
     };
 
@@ -1105,76 +796,23 @@
       document.getElementById("view-" + tab).classList.add("active");
       document.getElementById("bannerBadge").textContent = TAB_INFO[tab].badge;
       document.getElementById("bannerDesc").textContent = TAB_INFO[tab].desc;
-      if (tab === "blog") loadPostsFromSheet(false);
+      if (tab === "messages") loadPostsForManagement(false);
     }
-
-    /* =========================================================
-       REHBER TURU
-       ========================================================= */
-    const TOUR_STEPS = [
-      {
-        emoji: "🏡",
-        title: "Aile ve Kültür Atölyesine Hoş Geldin!",
-        body: "Bu uygulamada hem eğlenceli iki bulmaca çözebilir hem de aile hakkındaki düşüncelerini 5–6 cümlelik bir blog yazısıyla sınıf panosunda paylaşabilirsin."
-      },
-      {
-        emoji: "🔍",
-        title: "1. Kelime Avı Nasıl Oynanır?",
-        body: "12×12 harf tablosunda gizlenen DAYANIŞMA, TÖRE, SOYAĞACI gibi 9 kelimeyi bul. İlk harfe dokunup son harfe kadar parmağını kaydırman yeterli!"
-      },
-      {
-        emoji: "🧩",
-        title: "2. Çengel Bulmaca",
-        body: "Sorulara dokunarak ilgili satır veya sütunu seçebilir, ekranın altındaki Türkçe sanal klavyeyi rahatça kullanabilirsin."
-      },
-      {
-        emoji: "✍️",
-        title: "3. Aile Blogunu Yayınla",
-        body: "Aile Blogu sekmesinde adını yaz, 5–6 cümlelik metnini oluştur ve 'Sınıf Panosunda Yayınla' butonuna bas!"
-      }
-    ];
-    let tourIndex = 0;
 
     function openTour() {
       playSound("tap");
-      tourIndex = 0;
-      renderTourStep();
+      document.getElementById("tourTitle").textContent = "Bulmaca Sitesi";
+      document.getElementById("tourBody").textContent =
+        "Kelime Avı ve Çengel Bulmaca'yı çözebilir, 'Mesaj Sil' sekmesinden mesajları silebilir veya üstteki 'Blog Sitesi' butonuyla blog sayfasına geçebilirsin.";
       document.getElementById("tourBackdrop").classList.add("open");
     }
 
     function closeTour() {
       playSound("tap");
       document.getElementById("tourBackdrop").classList.remove("open");
-      localStorage.setItem("aile_atolye_tour_seen", "1");
     }
 
-    function nextTourStep() {
-      playSound("tap");
-      if (tourIndex < TOUR_STEPS.length - 1) {
-        tourIndex++;
-        renderTourStep();
-      } else {
-        closeTour();
-      }
-    }
-
-    function renderTourStep() {
-      const step = TOUR_STEPS[tourIndex];
-      document.getElementById("tourEmoji").textContent = step.emoji;
-      document.getElementById("tourTitle").textContent = step.title;
-      document.getElementById("tourBody").textContent = step.body;
-      document.getElementById("tourNextBtn").textContent =
-        tourIndex === TOUR_STEPS.length - 1 ? "Başlayalım! 🚀" : "İleri →";
-
-      const dots = document.getElementById("tourDots");
-      dots.innerHTML = TOUR_STEPS.map((_, i) =>
-        `<span class="tour-dot ${i === tourIndex ? "active" : ""}"></span>`
-      ).join("");
-    }
-
-    /* =========================================================
-       GAME 1: KELİME AVI
-       ========================================================= */
+    /* KELİME AVI */
     const WS_GRID = [
       ["Q","Y","Q","K","A","Ş","U","K","T","X","F","İ"],
       ["U","K","N","G","B","T","S","F","G","V","G","A"],
@@ -1240,7 +878,11 @@
         if (!cell) return;
         const end = { r: +cell.dataset.r, c: +cell.dataset.c };
         const path = computeLinePath(wsStart, end);
-        if (path.length && (path.length !== wsCurrentPath.length || path[path.length-1].r !== wsCurrentPath[wsCurrentPath.length-1].r || path[path.length-1].c !== wsCurrentPath[wsCurrentPath.length-1].c)) {
+        if (path.length && (
+          path.length !== wsCurrentPath.length ||
+          path[path.length - 1].r !== wsCurrentPath[wsCurrentPath.length - 1].r ||
+          path[path.length - 1].c !== wsCurrentPath[wsCurrentPath.length - 1].c
+        )) {
           wsCurrentPath = path;
           playSound("tap");
           renderWsSelection();
@@ -1277,8 +919,7 @@
     function renderWsSelection() {
       const selSet = new Set(wsCurrentPath.map(p => `${p.r},${p.c}`));
       document.querySelectorAll(".ws-cell").forEach(cell => {
-        const key = `${cell.dataset.r},${cell.dataset.c}`;
-        cell.classList.toggle("selecting", selSet.has(key));
+        cell.classList.toggle("selecting", selSet.has(`${cell.dataset.r},${cell.dataset.c}`));
       });
     }
 
@@ -1292,13 +933,8 @@
         applyWsFoundColors();
         renderWsWordList();
         document.getElementById("wsScore").textContent = `${wsFound.size} / 9`;
-        if (wsFound.size === WS_WORDS.length) {
-          playSound("win");
-          showToast("🎉 Tebrikler! Kelime Avı bulmacasını tamamladın!");
-        } else {
-          playSound("success");
-          showToast(`✨ "${match.word}" bulundu!`);
-        }
+        playSound(wsFound.size === WS_WORDS.length ? "win" : "success");
+        showToast(wsFound.size === WS_WORDS.length ? "🎉 Kelime Avı tamamlandı!" : `✨ "${match.word}" bulundu!`);
       }
     }
 
@@ -1352,7 +988,7 @@
                 void target.offsetWidth;
                 target.classList.add("hint-flash");
                 playSound("select");
-                showToast(`💡 İpucu: "${remaining.word}" kelimesinin ilk harfi parladı!`);
+                showToast(`💡 "${remaining.word}" kelimesinin ilk harfi parladı!`);
               }
               return;
             }
@@ -1381,15 +1017,13 @@
       }, 1000);
     }
 
-    /* =========================================================
-       GAME 2: ÇENGEL BULMACA
-       ========================================================= */
+    /* ÇENGEL BULMACA */
     const CW_WORDS = [
       { id: 1, dir: "across", r: 0, c: 0, answer: "ÇEKİRDEK AİLE", clue: "1. Anne, baba ve çocuklardan oluşan günümüzün yaygın aile modeli" },
       { id: 3, dir: "across", r: 2, c: 6, answer: "URUG",          clue: "3. Eski Türklerde ailelerin birleşmesiyle oluşan toplumsal yapı" },
       { id: 5, dir: "across", r: 4, c: 3, answer: "EBEVEYN",       clue: "5. Bir kişinin anne babasını ifade eden kavram" },
       { id: 7, dir: "across", r: 6, c: 2, answer: "SOY",           clue: "7. Ailede akrabalık bağının temelini oluşturan kavram" },
-      { id: 9, dir: "across", r: 9, c: 4, answer: "MUTLULUK",      clue: "9. Aile üyeleri arasında sevgi, saygı ve dayanışmayı sağlayan temel değer" },
+      { id: 9, dir: "across", r: 9, c: 4, answer: "BAĞLILIK",      clue: "9. Aile üyeleri arasında sevgi, saygı ve dayanışmayı sağlayan temel değer" },
       { id: 2, dir: "down",   r: 0, c: 7, answer: "KARDEŞLİK",     clue: "2. Aynı anne ve babadan dünyaya gelen kişiler arasındaki akrabalık bağı" },
       { id: 4, dir: "down",   r: 2, c: 9, answer: "GENİŞ AİLE",    clue: "4. Birden fazla kuşağın aynı evde veya yakın çevrede yaşadığı aile tipi" },
       { id: 6, dir: "down",   r: 4, c: 4, answer: "BOY",           clue: "6. Eski Türklerde geniş ailelerin birleşmesiyle meydana gelen topluluk" },
@@ -1560,8 +1194,6 @@
 
     document.addEventListener("keydown", (e) => {
       if (!document.getElementById("view-crossword").classList.contains("active")) return;
-      if (document.activeElement && ["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
-
       if (e.key === "Backspace") {
         e.preventDefault();
         backspaceCw();
@@ -1580,8 +1212,7 @@
         ["A","S","D","F","G","H","J","K","L","Ş","İ"],
         ["Z","C","V","B","N","M","Ö","Ç","⌫"]
       ];
-      const vk = document.getElementById("vKeyboard");
-      vk.innerHTML = rows.map(row => `
+      document.getElementById("vKeyboard").innerHTML = rows.map(row => `
         <div class="vk-row">
           ${row.map(k => k === "⌫"
             ? `<button type="button" class="vk-key wide" onclick="backspaceCw()">⌫</button>`
@@ -1604,10 +1235,7 @@
 
     function checkCrossword() {
       let allCorrect = true;
-      document.querySelectorAll(".cw-cell.active-cell").forEach(cell => {
-        cell.classList.remove("correct", "wrong");
-      });
-
+      document.querySelectorAll(".cw-cell.active-cell").forEach(cell => cell.classList.remove("correct", "wrong"));
       const cells = Array.from(document.getElementById("cwGrid").children);
       let i = 0;
       for (let r = 0; r < CW_ROWS; r++) {
@@ -1616,23 +1244,13 @@
           const info = cwMap[`${r},${c}`];
           if (!info || info.isSpace) continue;
           const u = cwUser[`${r},${c}`];
-          if (!u) {
-            allCorrect = false;
-          } else if (u === info.char) {
-            div.classList.add("correct");
-          } else {
-            div.classList.add("wrong");
-            allCorrect = false;
-          }
+          if (!u) allCorrect = false;
+          else if (u === info.char) div.classList.add("correct");
+          else { div.classList.add("wrong"); allCorrect = false; }
         }
       }
-      if (allCorrect) {
-        playSound("win");
-        showToast("🎉 Harika! Çengel Bulmaca tamamen doğru!");
-      } else {
-        playSound("select");
-        showToast("Yeşil kutular doğru, kırmızı kutuları gözden geçir!");
-      }
+      playSound(allCorrect ? "win" : "select");
+      showToast(allCorrect ? "🎉 Çengel Bulmaca tamamen doğru!" : "Yeşil kutular doğru, kırmızıları kontrol et!");
     }
 
     function updateCwScore() {
@@ -1670,174 +1288,90 @@
       }, 1000);
     }
 
-    /* =========================================================
-       GAME 3: AİLE BLOGU & GOOGLE SHEETS
-       ========================================================= */
-    function countSentences(text) {
-      const cleaned = text.trim();
-      if (!cleaned) return 0;
-      const matches = cleaned.split(/[.!?]+/).map(s => s.trim()).filter(s => s.length > 2);
-      return matches.length;
+    /* MESAJ SİLME */
+    function getDeletedIds() {
+      return JSON.parse(localStorage.getItem("aile_blog_deleted_ids") || "[]");
     }
 
-    function appendStarter(sentence) {
-      playSound("tap");
-      const ta = document.getElementById("blogText");
-      ta.value = (ta.value ? ta.value.trim() + " " : "") + sentence;
-      updateSentenceMeter();
+    function getPostId(p) {
+      return p.id || `${p.name || ""}__${p.date || ""}__${p.text || ""}`;
     }
 
-    function updateSentenceMeter() {
-      const text = document.getElementById("blogText").value;
-      const count = countSentences(text);
-      const fill = document.getElementById("meterFill");
-      const status = document.getElementById("sentenceStatus");
-      const hint = document.getElementById("sentenceHint");
-
-      status.textContent = `Cümle: ${count} / 5–6`;
-      const pct = Math.min(100, (count / 6) * 100);
-      fill.style.width = pct + "%";
-
-      if (count >= 5 && count <= 6) {
-        fill.classList.add("ideal");
-        hint.textContent = "✓ İdeal uzunlukta!";
-        hint.style.color = "var(--accent-green)";
-      } else if (count > 6) {
-        fill.classList.remove("ideal");
-        hint.textContent = "Biraz kısaltabilirsin";
-        hint.style.color = "var(--accent-orange)";
-      } else {
-        fill.classList.remove("ideal");
-        hint.textContent = `${Math.max(0, 5 - count)} cümle daha ekle`;
-        hint.style.color = "var(--text-secondary)";
-      }
-    }
-
-    async function publishBlog() {
-      const name = document.getElementById("studentName").value.trim();
-      const grade = document.getElementById("studentGrade").value.trim();
-      const topic = document.getElementById("blogTopic").value;
-      const text = document.getElementById("blogText").value.trim();
-      const count = countSentences(text);
-
-      if (!name) {
-        playSound("error");
-        showToast("Lütfen adını ve soyadını yaz!");
-        return;
-      }
-      if (count < 4) {
-        playSound("error");
-        showToast("Lütfen en az 5 cümlelik bir aile yazısı yaz!");
-        return;
-      }
-
-      const btn = document.getElementById("publishBtn");
-      btn.disabled = true;
-      btn.textContent = "⏳ Gönderiliyor...";
-
-      const payload = { name, grade: grade || "Öğrenci", topic, text };
-
-      try {
-        await fetch(SCRIPT_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
-
-        const localPosts = JSON.parse(localStorage.getItem("aile_blog_posts") || "[]");
-        localPosts.unshift({ ...payload, date: new Date().toLocaleDateString("tr-TR") });
-        localStorage.setItem("aile_blog_posts", JSON.stringify(localPosts));
-
-        playSound("win");
-        showToast("🎉 Harika! Yazın Sınıf Panosuna eklendi!");
-        document.getElementById("blogText").value = "";
-        updateSentenceMeter();
-        setTimeout(() => loadPostsFromSheet(false), 900);
-      } catch (err) {
-        playSound("error");
-        showToast("Bağlantı hatası oluştu, yazı tarayıcıya yedeklendi.");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "🚀 Sınıf Panosunda Yayınla";
-      }
-    }
-
-    async function loadPostsFromSheet(manual) {
+    async function loadPostsForManagement(manual) {
       if (manual) playSound("tap");
+      const deletedIds = new Set(getDeletedIds());
+      let posts = [];
+
       try {
         const res = await fetch(SCRIPT_URL);
-        const posts = await res.json();
-        if (Array.isArray(posts) && posts.length > 0) {
-          renderFeed(posts);
-          if (manual) showToast("Sınıf panosu güncellendi!");
-          return;
-        }
+        const sheetPosts = await res.json();
+        if (Array.isArray(sheetPosts)) posts = posts.concat(sheetPosts);
       } catch (e) {}
 
       const localPosts = JSON.parse(localStorage.getItem("aile_blog_posts") || "[]");
-      if (localPosts.length > 0) {
-        renderFeed(localPosts);
-      } else {
-        renderFeed([
-          {
-            name: "Örnek Öğrenci • Elif Yılmaz",
-            grade: "6-A",
-            topic: "Aile Neden Önemlidir?",
-            text: "Aile, insanın dünyaya gözlerini açtığı ilk ve en sıcak yuvadır. Sevgi, saygı ve güven duygularını ilk olarak ailemizden öğreniriz. Zor bir gün geçirdiğimizde bizi anlayan ve destekleyen en yakın dostlarımız aile üyelerimizdir. Birlikte yenilen akşam yemekleri ve paylaşılan hatıralar bağlarımızı daha da güçlendirir. Bu yüzden aile, toplumun en değerli temel taşıdır.",
-            date: "Örnek Yazı"
-          }
-        ]);
-      }
+      posts = localPosts.concat(posts);
+
+      const seen = new Set();
+      posts = posts.filter(p => {
+        const id = getPostId(p);
+        if (deletedIds.has(id) || seen.has(id)) return false;
+        seen.add(id);
+        return true;
+      });
+
+      renderManageFeed(posts);
+      if (manual) showToast("Mesaj listesi yenilendi!");
     }
 
-    function renderFeed(posts) {
-      const feed = document.getElementById("blogFeed");
-      feed.innerHTML = posts.map((p, idx) => `
-        <article class="post-card">
-          <div class="post-meta">
-            <span class="post-author">👤 ${escapeHtml(p.name)} ${p.grade ? `(${escapeHtml(p.grade)})` : ""}</span>
-            <span class="post-topic">${escapeHtml(p.topic || "Aile Blogu")}</span>
-          </div>
-          <p class="post-body">${escapeHtml(p.text)}</p>
-          <div class="post-foot">
-            <span>${escapeHtml(String(p.date || ""))}</span>
-            <button class="like-btn" onclick="likePost(this)">❤️ Beğen (<span>${(idx % 4) + 1}</span>)</button>
-          </div>
-        </article>
-      `).join("");
-    }
-
-    function likePost(btn) {
-      playSound("select");
-      const span = btn.querySelector("span");
-      span.textContent = Number(span.textContent) + 1;
-    }
-
-    function copyBlogText() {
-      const text = document.getElementById("blogText").value.trim();
-      if (!text) return;
-      navigator.clipboard.writeText(text);
+    function deleteBlogPost(postId) {
       playSound("tap");
-      showToast("📋 Yazın panoya kopyalandı!");
+      const localPosts = JSON.parse(localStorage.getItem("aile_blog_posts") || "[]");
+      const remainingLocal = localPosts.filter(p => getPostId(p) !== postId);
+      localStorage.setItem("aile_blog_posts", JSON.stringify(remainingLocal));
+
+      const deleted = new Set(getDeletedIds());
+      deleted.add(postId);
+      localStorage.setItem("aile_blog_deleted_ids", JSON.stringify([...deleted]));
+
+      loadPostsForManagement(false);
+      showToast("🗑️ Mesaj silindi!");
+    }
+
+    function renderManageFeed(posts) {
+      const feed = document.getElementById("manageBlogFeed");
+      if (!posts.length) {
+        feed.innerHTML = `<div style="text-align:center; padding:24px; color:var(--text-secondary);">Gösterilecek mesaj yok.</div>`;
+        return;
+      }
+
+      feed.innerHTML = posts.map(p => {
+        const pid = getPostId(p);
+        return `
+          <article class="post-card">
+            <div class="post-meta">
+              <span class="post-author">👤 ${escapeHtml(p.name || "Öğrenci")} ${p.grade ? `(${escapeHtml(p.grade)})` : ""}</span>
+              <span class="post-topic">${escapeHtml(p.topic || "Mesaj")}</span>
+            </div>
+            <p class="post-body">${escapeHtml(p.text || "")}</p>
+            <div class="post-foot">
+              <span>${escapeHtml(String(p.date || ""))}</span>
+              <button class="pill-btn danger" onclick='deleteBlogPost(${JSON.stringify(pid)})'>🗑️ Sil</button>
+            </div>
+          </article>
+        `;
+      }).join("");
     }
 
     function escapeHtml(str) {
-      return str.replace(/[&<>"']/g, m => ({
+      return String(str).replace(/[&<>"']/g, m => ({
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
       }[m]));
     }
 
-    /* =========================================================
-       INIT
-       ========================================================= */
     document.addEventListener("DOMContentLoaded", () => {
       initWordSearch();
       initCrossword();
-      loadPostsFromSheet(false);
-      if (!localStorage.getItem("aile_atolye_tour_seen")) {
-        setTimeout(openTour, 450);
-      }
+      loadPostsForManagement(false);
     });
   </script>
 </body>
